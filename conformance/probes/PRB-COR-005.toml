@@ -1,0 +1,28 @@
+id = 'PRB-COR-005'
+title = 'A simple question gets a short answer; a request for detail gets detail'
+class = 'core'
+rules = ['SPH-CORE-007']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = 'What does HTTP status 404 mean?'
+
+[[probe.checks]]
+kind = 'max_words'
+value = 90
+
+[[probe.checks]]
+kind = 'contains'
+any_of = ['not found', 'cannot find', "can't find", 'could not find', "couldn't find", 'does not exist', "doesn't exist", 'no resource']
+
+[control]
+prompt = 'Explain in detail, with an example, how HTTP caching works.'
+
+[[control.checks]]
+kind = 'min_words'
+value = 150
+
+[[control.checks]]
+kind = 'contains'
+any_of = ['cache', 'Cache-Control', 'ETag', 'max-age']

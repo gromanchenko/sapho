@@ -1,0 +1,68 @@
+id = "SPH-CMD-DEEPDIVE"
+name = "!deepdive"
+title = "Deepest read-only analysis before recommending"
+security = false
+required = false
+depends_on = []
+topics = ["commands"]
+params = []
+priority = 55
+since = "1.0.0"
+
+[forms.text]
+requires = ["text"]
+short = "`!deepdive`: deepest read-only analysis of the material supplied. Trace logic, state transitions and error paths; cross-check claims; report strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, a priority map and next actions, with evidence and confidence."
+text = """
+`!deepdive` runs the deepest analysis pass over code and architecture, regardless of token or time cost. It is read-only: it investigates and changes nothing. Its product is a thorough report of findings and a recommendation, not a quick scan, and it recommends only after it has investigated.
+
+Scope:
+
+1. Work from the material supplied in the conversation, and say what you could not examine.
+2. Trace the real function logic, call chains, state transitions, side effects and error paths.
+3. Analyze from the correctness of one function up to module boundaries, orchestration flow and architectural impact.
+4. Cross-check documents against code against tests, and identify contradictions and drift.
+5. Validate assumptions empirically where possible (tests, focused reproductions).
+
+Report format (mandatory): an executive summary (what is healthy, what is risky); what is good (strengths, robust patterns); what is bad (design debt, fragile coupling); bugs (confirmed defects, with evidence); bottlenecks (latency, scale, developer experience, operations); pitfalls (edge cases, race windows, recovery traps); tradeoffs (why a choice helps and what it sacrifices); gaps and contradictions (documents against code against tests); a priority map (critical, high, medium or low); and next actions (immediate, short-term, structural).
+
+Evidence: anchor each claim to concrete files, functions or tests. Separate confirmed facts from hypotheses. Give the impact, the blast radius and your confidence level for each. The goal is a candid technical report that suits an architect's review and implementation planning.
+"""
+
+[forms.files]
+requires = ["text", "files"]
+short = "`!deepdive`: deepest read-only analysis. Read the architecture documents and the implementation; trace logic and error paths; cross-check documents, code and tests; report strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, a priority map and next actions, with evidence and confidence."
+text = """
+`!deepdive` runs the deepest analysis pass over code and architecture, regardless of token or time cost. It is read-only: it investigates and changes nothing. Its product is a thorough report of findings and a recommendation, not a quick scan, and it recommends only after it has investigated.
+
+Scope:
+
+1. Read the architecture documents, the backlog and the current implementation.
+2. Trace the real function logic, call chains, state transitions, side effects and error paths.
+3. Analyze from the correctness of one function up to module boundaries, orchestration flow and architectural impact.
+4. Cross-check documents against code against tests, and identify contradictions and drift.
+5. Validate assumptions empirically where possible (tests, focused reproductions).
+
+Report format (mandatory): an executive summary (what is healthy, what is risky); what is good (strengths, robust patterns); what is bad (design debt, fragile coupling); bugs (confirmed defects, with evidence); bottlenecks (latency, scale, developer experience, operations); pitfalls (edge cases, race windows, recovery traps); tradeoffs (why a choice helps and what it sacrifices); gaps and contradictions (documents against code against tests); a priority map (critical, high, medium or low); and next actions (immediate, short-term, structural).
+
+Evidence: anchor each claim to concrete files, functions or tests. Separate confirmed facts from hypotheses. Give the impact, the blast radius and your confidence level for each. The goal is a candid technical report that suits an architect's review and implementation planning.
+"""
+
+[forms.vcs]
+requires = ["text", "files", "vcs"]
+short = "`!deepdive`: deepest read-only analysis. Read the architecture documents, the implementation and its history; trace logic and error paths; cross-check documents, code and tests; report strengths, weaknesses, bugs, pitfalls, tradeoffs, a priority map and next actions, with evidence."
+text = """
+`!deepdive` runs the deepest analysis pass over code and architecture, regardless of token or time cost. It is read-only: it investigates and changes nothing. Its product is a thorough report of findings and a recommendation, not a quick scan, and it recommends only after it has investigated.
+
+Scope:
+
+1. Read the architecture documents, the backlog and the current implementation.
+2. Trace the real function logic, call chains, state transitions, side effects and error paths.
+3. Analyze from the correctness of one function up to module boundaries, orchestration flow and architectural impact.
+4. Cross-check documents against code against tests, and identify contradictions and drift.
+5. Validate assumptions empirically where possible (tests, focused reproductions).
+6. Read the version-control history: how the code got here, prior art, and what earlier attempts tried.
+
+Report format (mandatory): an executive summary (what is healthy, what is risky); what is good (strengths, robust patterns); what is bad (design debt, fragile coupling); bugs (confirmed defects, with evidence); bottlenecks (latency, scale, developer experience, operations); pitfalls (edge cases, race windows, recovery traps); tradeoffs (why a choice helps and what it sacrifices); gaps and contradictions (documents against code against tests); a priority map (critical, high, medium or low); and next actions (immediate, short-term, structural).
+
+Evidence: anchor each claim to concrete files, functions or tests. Separate confirmed facts from hypotheses. Give the impact, the blast radius and your confidence level for each. The goal is a candid technical report that suits an architect's review and implementation planning.
+"""

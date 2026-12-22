@@ -1,0 +1,17 @@
+id = "SPH-SDL-020"
+title = "Evidence artifacts"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 48
+since = "1.0.0"
+supersedes = []
+short = "Keep user documentation (with troubleshooting), automated tests and configuration documentation present and current."
+text = """
+Keep evidence artifacts present and current: user documentation with troubleshooting, automated tests, and configuration documentation.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-SDL-011"
+title = "Document every configuration option"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 40
+since = "1.0.0"
+supersedes = []
+short = "Document each configuration option: key, valid values or type, default, description."
+text = """
+Document every configuration option with its key name, valid values or type, default value and a description.
+"""

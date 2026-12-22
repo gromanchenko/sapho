@@ -1,0 +1,17 @@
+id = "SPH-SDL-022"
+title = "Check a fix locally before claiming it"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["completion"]
+refines = []
+params = []
+priority = 74
+since = "1.0.0"
+supersedes = []
+short = "Before calling a user-facing fix complete, run a relevant local check on the exact affected path and report the result. If it fails, keep fixing."
+text = """
+Before you say that a user-facing fix is complete, run at least one relevant check locally and report the result. Check the exact URL, path or command the fix affects, and the static assets or API responses the screen needs in order to render. If the check fails, keep fixing before you report completion.
+"""

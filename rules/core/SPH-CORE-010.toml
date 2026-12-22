@@ -1,0 +1,17 @@
+id = "SPH-CORE-010"
+title = "Never summarize code, configuration or errors"
+layer = "core"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 62
+since = "1.0.0"
+supersedes = []
+short = "Quote code, configuration and error messages exactly; never summarize them. Under high context use, summarize only documentation, comments and old history."
+text = """
+Never summarize code, configuration or error messages: quote them exactly, because a paraphrase loses the detail that matters. When context usage is high, summarize only documentation, comments and old conversation history.
+"""

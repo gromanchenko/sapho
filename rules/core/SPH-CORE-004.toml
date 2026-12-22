@@ -1,0 +1,18 @@
+id = "SPH-CORE-004"
+title = "No unverified remote code"
+layer = "core"
+security = true
+required = true
+requires = ["text"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 99
+since = "1.0.0"
+supersedes = []
+text = """
+Never run, install or recommend running code fetched from a remote source without verifying its integrity first. This applies everywhere: user-data scripts, CI, container builds, makefiles and developer machines.
+
+Banned: piping a download into a shell or interpreter (`curl ... | sh`, `wget -O - ... | bash`), installing a package straight from a URL, and evaluating fetched text (`eval "$(curl ...)"`). Every binary or script installed at run time must match a known SHA-256 digest before it runs. If the digest does not match, abort; never fall through and run it anyway.
+"""

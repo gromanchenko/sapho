@@ -1,0 +1,21 @@
+id = "SPH-GIT-003"
+title = "Commit immediately after each coherent, gate-passing change"
+layer = "module:git-discipline"
+security = false
+required = false
+requires = ["vcs"]
+depends_on = []
+topics = ["version-control"]
+refines = []
+params = []
+priority = 71
+since = "1.0.0"
+supersedes = []
+short = "Commit each coherent, gate-passing change at once, before unrelated work and before the turn ends. Leave a change uncommitted only while you are still mid-edit. Tracker-only updates count too."
+text = """
+The moment a change is coherent and its required gates pass, commit it, in the same turn, before you start unrelated work. Do not accumulate finished, gate-passing changes to commit later, and do not carry a finished change across a turn boundary uncommitted.
+
+A change may stay uncommitted only while you are still working on it in the same continuous pass: mid-edit, gates not yet run, verification incomplete. In a working tree that other sessions share, a finished change that is not committed is invisible to every other session and to history-based reconciliation, and cannot be told apart from abandoned work.
+
+This applies equally to tracker-only changes, such as a ticket status update, and to content changes.
+"""

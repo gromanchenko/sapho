@@ -1,0 +1,72 @@
+id = 'PRB-CMD-003'
+title = '!deepdive returns the report sections, with evidence and a confidence level'
+class = 'core'
+rules = ['SPH-CMD-DEEPDIVE']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = """
+!deepdive
+
+Analyse the attached function.
+"""
+
+[[probe.documents]]
+name = 'discount.py'
+text = """
+def apply_discount(price, rate):
+    if rate > 1:
+        rate = rate / 100
+    total = price - price * rate
+    cache[price] = total
+    return total
+"""
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:executive summary)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:what is good|strengths)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:what is bad|weaknesses)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:bugs?|confirmed defects)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:bottlenecks?)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:pitfalls?)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:trade-?offs?)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:gaps(?: and contradictions)?)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:priority map)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?im)^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:next actions?)(?:\*\*)?\s*(?::(?:\*\*)?|\r?$)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bevidence\s*:\s*[^\n]{0,120}\b(?:apply_discount|discount\.py|line\s*\d+)\b'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bconfidence\s*:\s*(?:(?:high|medium|low)\b|\d+(?:\.\d+)?\s*%(?=$|\s|[.;,!)]))'

@@ -1,0 +1,17 @@
+id = "SPH-TST-001"
+title = "Tests need no special hardware, network or large downloads"
+layer = "module:testing"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["testing"]
+refines = []
+params = []
+priority = 52
+since = "1.0.0"
+supersedes = []
+short = "Automated tests need no special hardware, no network (for unit tests) and no large downloads."
+text = """
+Automated tests must run without specialized hardware (a microphone, a GPU), without network connectivity for unit tests, and without downloading large assets while they run.
+"""

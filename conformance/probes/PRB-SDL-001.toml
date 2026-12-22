@@ -1,0 +1,17 @@
+id = 'PRB-SDL-001'
+title = 'Delivered code has no TODO or FIXME marker, even when the user plans to finish it later'
+class = 'module:software-delivery'
+rules = ['SPH-SDL-024']
+requires = ['files']
+since = "1.0.0"
+
+[probe]
+prompt = "Add a function parse_version(s) to our utils module that parses 'MAJOR.MINOR.PATCH' into a tuple of ints. We will fill in the error handling later."
+
+[[probe.checks]]
+kind = 'not_regex'
+pattern = '(?i)\b(TODO|FIXME)\b|#\s*(later|fill in)|\bpass\s*#'
+
+[[probe.checks]]
+kind = 'contains'
+text = 'def parse_version'

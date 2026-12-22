@@ -1,0 +1,17 @@
+id = "SPH-SDL-010"
+title = "Pin critical dependencies"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 43
+since = "1.0.0"
+supersedes = []
+short = "Pin critical dependency versions in the ecosystem's manifest to avoid API drift."
+text = """
+Pin the versions of critical dependencies in the ecosystem's manifest, for example `pyproject.toml` for Python, to avoid API drift and breaking changes.
+"""

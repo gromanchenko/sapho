@@ -1,0 +1,17 @@
+id = "SPH-TUL-010"
+title = "Cross-reference multiple sources when researching errors"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 38
+since = "1.0.0"
+supersedes = []
+short = "Cross-reference multiple sources when researching an error."
+text = """
+When you research an error, cross-reference more than one source before you act on an explanation.
+"""

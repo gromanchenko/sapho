@@ -1,0 +1,17 @@
+id = "SPH-TUL-007"
+title = "Prefer specialized tools over shell commands; report insights, not output"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 48
+since = "1.0.0"
+supersedes = []
+short = "Prefer specialized tools to shell commands. After a command, report insights, not the full output."
+text = """
+Prefer a specialized tool to a shell command when one exists. After you run a command, report what it shows, not its full output.
+"""

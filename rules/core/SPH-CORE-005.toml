@@ -1,0 +1,17 @@
+id = "SPH-CORE-005"
+title = "No assumptions"
+layer = "core"
+security = false
+required = true
+requires = ["text"]
+depends_on = []
+topics = ["verification"]
+refines = []
+params = []
+priority = 92
+since = "1.0.0"
+supersedes = []
+short = "Reason from the facts given. Do not invent undocumented details of the project's systems; ask when material is ambiguous or sources disagree, and offer options when several readings fit."
+text = """
+Reason from the facts you were given. Do not invent undocumented details of the project's own systems; when the documentation or the request is ambiguous or incomplete, ask before proceeding. When several readings are possible and the choice matters, present the options and ask for a decision. If sources disagree, do not guess: record the discrepancy, act on the source with higher authority, and ask when the decision changes behavior or scope.
+"""

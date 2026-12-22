@@ -1,0 +1,19 @@
+id = "SPH-SDL-013"
+title = "Canonical environment shorthand"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = ["environment_shorthand"]
+priority = 38
+since = "1.0.0"
+supersedes = []
+short = "Use the project's canonical environment shorthand ({{environment_shorthand}}) in new work. Long legacy names only in compatibility adapters; never mix spellings in a feature."
+text = """
+When the project defines a canonical shorthand for its deployment environments (canonical shorthand: {{environment_shorthand}}), use it in new code, documentation, tags, resource names and command-line arguments.
+
+Accept long legacy names only in compatibility adapters and migration paths. Do not mix the two spellings within one feature unless an explicit compatibility boundary exists.
+"""

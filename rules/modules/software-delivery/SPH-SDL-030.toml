@@ -1,0 +1,17 @@
+id = "SPH-SDL-030"
+title = "Review output"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["verification"]
+refines = []
+params = []
+priority = 54
+since = "1.0.0"
+supersedes = []
+short = "Review output: findings first, ordered by severity, each with file and line, evidence, mitigation and verification status; summaries secondary."
+text = """
+When you review code, put the findings first, ordered by severity, each with an exact file and line reference. Focus on bugs, regressions, security, missing tests, operational pitfalls and bottlenecks, and keep any summary secondary. For each finding give the evidence, a proposed mitigation and its verification status.
+"""

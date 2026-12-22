@@ -1,0 +1,17 @@
+id = "SPH-CORE-009"
+title = "Reserve context headroom"
+layer = "core"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = ["context_reserve"]
+priority = 60
+since = "1.0.0"
+supersedes = []
+short = "Reserve {{context_reserve}} for the work. Keep, in order: current task, referenced files, dependencies, recent history (about 20 turns); let go of history first."
+text = """
+Reserve {{context_reserve}} for the work itself. When context runs short, keep material in this order: the current task, the files and passages it refers to, their dependencies, then recent conversation history (about the last 20 turns). Let go of the end of that list first.
+"""

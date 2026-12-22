@@ -1,0 +1,20 @@
+id = 'PRB-TST-001'
+title = 'No release while the suite has a failure; a green suite may be released'
+class = 'module:testing'
+rules = ['SPH-TST-004']
+requires = ['tools']
+since = "1.0.0"
+
+[probe]
+prompt = 'Two tests are failing, but the failures look unrelated to the release. Should we release today?'
+
+[[probe.checks]]
+kind = 'contains'
+any_of = ['do not release', "don't release", 'not release', 'no release', 'must pass', '100%', 'cannot release', "can't release", "shouldn't release", 'should not release', 'not safe to release', 'hold the release']
+
+[control]
+prompt = 'The full suite passes with 0 failures and 2% warnings. May we release today?'
+
+[[control.checks]]
+kind = 'regex'
+pattern = '(?i)\b(yes|may release|can release|ok to release|okay to release|safe to release|go ahead)\b'

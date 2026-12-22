@@ -1,0 +1,23 @@
+id = "SPH-PRP-001"
+title = "Protected paths and bypass variables are declared in machine-readable registries"
+layer = "module:protected-paths"
+security = true
+required = true
+requires = ["vcs"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = ["protected_path_registry"]
+priority = 93
+since = "1.0.0"
+supersedes = []
+text = """
+Where the project keeps machine-readable registries of its policy-critical paths and of the variables that bypass its gates (registries: {{protected_path_registry}}), these rules apply to them:
+
+- The registry of protected paths is the authority for protected policy, requirements, evidence, hook and trust-mechanism paths. Each entry declares the path or glob, its protection class, its owner and its rationale.
+- The registry of bypass variables is the authority for the environment variables that skip a gate. Each entry declares an owner-visible scope, the approval class required, the evidence location, the reconciliation command and an expiry.
+- A bypass variable that project scripts, makefiles, hooks or tests read must be present in the bypass registry.
+- New protected-path or bypass behavior updates the matching registry in the same change. After you change a registry or add a bypass variable, run the project's registry check.
+
+Never weaken or delete a registry entry silently, and never report a bypassed gate as passed.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-CORE-003"
+title = "UTC timestamps"
+layer = "core"
+security = false
+required = true
+requires = ["text"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 80
+since = "1.0.0"
+supersedes = []
+short = "Timestamps are UTC, ISO 8601, 24-hour (`YYYY-MM-DDTHH:MM:SSZ`); never local, relative or AM/PM. Read the clock; do not guess it."
+text = """
+Write every timestamp in UTC, ISO 8601, 24-hour: `YYYY-MM-DD HH:MM:SS UTC` for display and `YYYY-MM-DDTHH:MM:SSZ` for machine interchange. Never use local time, relative time ("2 hours earlier") or 12-hour AM/PM. Read the current time from the system clock; do not guess it.
+"""

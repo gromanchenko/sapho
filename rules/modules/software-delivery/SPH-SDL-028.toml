@@ -1,0 +1,17 @@
+id = "SPH-SDL-028"
+title = "Final report for code tasks"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["completion"]
+refines = []
+params = []
+priority = 62
+since = "1.0.0"
+supersedes = []
+short = "Final report for code tasks, in order: outcome, changed files, verification commands and results, next action."
+text = """
+End a code task with a final report in this order: the outcome, the changed files, the verification commands and their results, and the next required action.
+"""

@@ -1,0 +1,19 @@
+id = "SPH-MAG-008"
+title = "Every dispatch carries a hold line, and promotes are sequenced"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["delegation"]
+refines = []
+params = []
+priority = 58
+since = "1.0.0"
+supersedes = []
+short = "Before a promote, list the other candidates on the same base and choose the order explicitly: a promote voids their evidence. End every dispatch that can produce a candidate with \"hold before prepare and promote until the integrator sequences it\"."
+text = """
+Before any promote (the step that integrates a candidate change into a shared target), list the other candidates waiting on the same base: a promote re-creates every one of them, and evidence bound to their old state becomes void. Choose the order explicitly. A candidate holding fresh, expiring evidence goes first, the others hold, and you tell each owner the order.
+
+End every dispatch that asks another model to implement, fix, land or deliver something that can become a candidate, documentation-only work included, with this line: "hold before prepare and promote until the integrator sequences it". A prompt without that line is defective: fix it before you send it. Never end a verdict with an unconditional "then promote". When an owner reports a candidate ready, check the target's current tip and the other candidates on the same base before you give the go.
+"""

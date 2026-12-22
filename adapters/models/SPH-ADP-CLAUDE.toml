@@ -1,0 +1,22 @@
+id = "SPH-ADP-CLAUDE"
+name = "claude"
+title = "Claude model family"
+security = false
+required = false
+topics = ["adapters"]
+params = []
+depends_on = []
+priority = 58
+since = "1.0.0"
+drop_first = ["SPH-SDL-027"]
+short = "Claude: effort is the operator's host setting, deep reasoning only at decision boundaries; parallel tool calls; context is for correlation, not ingestion; capabilities depend on the host; small tiers keep a strict output shape. This adapter never decides routing."
+text = """
+This adapter describes how the model family behaves once it runs a task. It does not decide which model may take a task: that is routing, set by the project's policy and the operator's holds, and a model name is never an entitlement, a default or a preferred tier.
+
+- **Effort and thinking.** Reasoning controls differ by model version. On a host that exposes an effort level, the operator-set effort is the control; do not assume thinking toggles or sampling parameters. On an older host that exposes extended thinking and temperature, keep temperature low for engineering work and enable extended thinking only at a decision boundary. Spend deep analysis on architecture, security and authorization, deployment recovery, release divergence and cross-service contradictions, and finish mechanical edits without it. A small, fast tier does not engage extended thinking at all: it escalates when the task needs reasoning.
+- **Style.** Engineering output is deterministic and prose is short. Code, configuration and tests are never capped.
+- **Tools.** Use parallel tool calls for independent reads, searches and greps, and avoid sequential read chains. Never re-read files that are already in context. A small, fast tier makes one tool call per intent, with no speculative reads and no multi-step planning.
+- **Context.** Prefer prompt caching for stable project context that changes slowly. A large context window is for correlation (holding many verified findings at once), not ingestion: ingest through targeted reads or subagents, and correlate in the main context. Do not assume or encode a context-window size; plan the reading strategy from the session's actual budget.
+- **Capabilities depend on the host.** Multi-agent orchestration and extended-context variants exist only when the host supplies them; working without them is not a degraded mode. Never select the nearest historical profile for a model ID you do not know.
+- **Small tiers.** A small tier skips bootstrap reads unless the request names the files, keeps to a strict output shape (a fixed JSON object, a single line or a fixed list) with no code suggestions or commentary, and escalates silently when the task exceeds it.
+"""

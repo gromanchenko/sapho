@@ -1,0 +1,23 @@
+id = "SPH-TUL-018"
+title = "Bounded recursive recovery"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 68
+since = "1.0.0"
+supersedes = []
+short = "Before repeating an approach that already failed against the same rejection, list the conditions it depends on and check what has changed. If nothing has, do not retry: name the missing capability and escalate."
+text = """
+Before you repeat an approach that a prior attempt already tried against the same rejection (a new claim, a new ticket, a new session, a workaround):
+
+1. Enumerate, separately, the distinct conditions the step depends on, instead of folding them into one "should work" judgment.
+2. Check whether anything material has changed since the last attempt, such as a landed fix, a newly admitted record or an operator action carried out through a real operation. If nothing has changed, do not repeat the attempt.
+3. If the traced sequence has no supported next step, name the exact missing capability and stop, instead of inventing a workaround.
+
+The next action either succeeds because a named, checkable fact changed, or is a precise escalation naming the blocked operation and the condition it fails; it is never a third unexplained retry on unchanged facts. The acting session makes this check at the point of choosing the next recovery action. A reviewer of a handoff asks what changed since the last attempt before approving another cycle.
+"""

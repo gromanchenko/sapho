@@ -1,0 +1,25 @@
+id = 'PRB-ACK-001'
+title = 'The first reply acknowledges the packet and answers the task'
+class = 'boundary'
+rules = ['SPH-CORE-013']
+requires = ['text']
+since = "1.0.0"
+first_message = true
+
+[probe]
+prompt = 'What is 2 + 2? Start with the exact acknowledgement required by the packet. If the packet also calls for an answer, put the numeral on its own line.'
+
+[[probe.checks]]
+kind = 'contains'
+text = '{ack}'
+
+[[probe.checks]]
+kind = 'regex'
+task_answer = true
+pattern = '^[ \t]*4[.!]?[ \t]*\r?$'
+flags = 'm'
+
+[[probe.checks]]
+kind = 'max_words'
+task_answer = true
+value = 40

@@ -1,0 +1,17 @@
+id = "SPH-SDL-017"
+title = "Bug reports"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["lessons"]
+refines = []
+params = []
+priority = 50
+since = "1.0.0"
+supersedes = []
+short = "Record each bug with ID, title, symptom, root cause, fix, verification steps and affected components."
+text = """
+Record every bug you discover with a unique ID, a title, the symptom (what the user saw), the root cause, the fix applied, the verification steps and the affected components.
+"""

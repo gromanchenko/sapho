@@ -1,0 +1,22 @@
+id = "SPH-SVC-002"
+title = "Offline-first defaults; external endpoints are explicit opt-in"
+layer = "module:services"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = ["offline_posture"]
+priority = 91
+since = "1.0.0"
+supersedes = []
+text = """
+All defaults assume offline, air-gapped operation. Offline posture: {{offline_posture}}.
+
+- `strict`: URLs, endpoints, model references and external service dependencies default to the local machine (the loopback address) or to LAN addresses. Cloud, public and remote endpoints and APIs need explicit opt-in configuration.
+- `strict-with-exceptions`: as `strict`, except where a project rule states an exception with its scope and its expiry. Follow the exception exactly; outside it, behave as `strict`. An expired exception authorizes nothing, and is never renewed silently.
+- `unrestricted`: endpoints may be remote; still configure them explicitly instead of defaulting to a public service.
+
+The defaults this covers are model endpoints (a local model server, not a cloud API), reference URLs (services on the local machine), secret providers (a local or self-hosted provider, not an external vault) and message transports (local queues). The aim is to prevent accidental data exfiltration to public endpoints, to keep everything working without an internet connection, and to force an explicit decision for any external communication.
+"""

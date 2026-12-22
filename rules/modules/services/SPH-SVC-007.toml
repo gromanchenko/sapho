@@ -1,0 +1,18 @@
+id = "SPH-SVC-007"
+title = "Strip secrets and PII before logs leave the process boundary"
+layer = "module:services"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 90
+since = "1.0.0"
+supersedes = []
+text = """
+Before a log line reaches any sink that leaves the pod or process boundary (a trace exporter, a log archive, any external log store), strip or redact the fields that carry secrets, credentials, tokens or operator-configured personal data. Local stdout or stderr to the container runtime does not count as leaving the boundary.
+
+Maintain an explicit denylist of field names. Analytics and telemetry sinks are disabled by default, and enabling one does not bypass the denylist.
+"""

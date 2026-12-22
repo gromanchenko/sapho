@@ -1,0 +1,16 @@
+id = "SPH-SVC-001"
+title = "CORS disabled by default"
+layer = "module:services"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 92
+since = "1.0.0"
+supersedes = []
+text = """
+Disable CORS (cross-origin resource sharing) by default for every API, serverless function URL and API gateway endpoint. Enable it only when it is explicitly required, and document why. Disabled by default, it prevents unintended cross-origin access, reduces the attack surface and forces an explicit security decision.
+"""

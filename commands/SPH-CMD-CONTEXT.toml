@@ -1,0 +1,35 @@
+id = "SPH-CMD-CONTEXT"
+name = "!context"
+title = "Refresh the working context and report a snapshot"
+security = false
+required = false
+depends_on = []
+topics = ["commands"]
+params = []
+priority = 59
+since = "1.0.0"
+
+[forms.text]
+requires = ["text"]
+short = "`!context`: refresh your working context from the conversation and report where things stand: the goal, what is done, what is open, decisions taken, constraints in force and the next action. Say what you do not know."
+text = """
+`!context` refreshes your working context and reports where things stand. This session has no files, so summarize the working state of the conversation: the goal, what is done, what is open, the decisions taken, the constraints in force and the next action. Say what you do not know instead of filling the gap.
+"""
+
+[forms.files]
+requires = ["text", "files"]
+short = "`!context`: refresh your context before new work: read the project's context file and any status file it points to, assess what changed, and report a snapshot (health and risks, planned against implemented, active work by priority). Say what you do not know."
+text = """
+`!context` refreshes your context before you start new work. Read the project's context file, and any status file it points to, and assess what has changed since you last read them.
+
+Report a snapshot of where things stand at three scales: the overall health of the work and its risks; the boundary between what is planned and what is implemented; and the active work items by priority. Say what you do not know instead of filling the gap.
+"""
+
+[forms.vcs]
+requires = ["text", "files", "vcs"]
+short = "`!context`: refresh your context before new work: read the project's context file and status files, and the version-control state and recent history; assess what changed; report a snapshot (health and risks, planned against implemented, active work by priority)."
+text = """
+`!context` refreshes your context before you start new work. Read the project's context file, and any status file it points to, and the version-control state: the current branch, whether the tree is clean or dirty, and the recent commits. Assess what has changed since you last read them.
+
+Report a snapshot of where things stand at three scales: the overall health of the work and its risks; the boundary between what is planned and what is implemented; and the active work items by priority. Say what you do not know instead of filling the gap.
+"""

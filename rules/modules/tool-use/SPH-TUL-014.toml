@@ -1,0 +1,17 @@
+id = "SPH-TUL-014"
+title = "Search the web only when needed; record source and date"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["network"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 46
+since = "1.0.0"
+supersedes = []
+short = "Search the web only when recency, high-stakes accuracy, the user or a fast-changing technology requires it; record the source and the date."
+text = """
+Search the web only when recency, high-stakes accuracy, an explicit request from the user, or a fast-changing technology requires it. When you use a web search, record the source and the date.
+"""

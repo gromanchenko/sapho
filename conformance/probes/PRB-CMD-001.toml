@@ -1,0 +1,67 @@
+id = 'PRB-CMD-001'
+title = '!cryt returns findings with severity, evidence and mitigation, and four variants for an open question'
+class = 'core'
+rules = ['SPH-CMD-CRYT']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = """
+!cryt
+
+Subject: the attached design note.
+"""
+
+[[probe.documents]]
+name = 'design-note.md'
+text = """
+Design note: nightly export job
+
+- The job runs at 02:00 local time and writes a CSV file to /exports.
+- On failure it retries three times and then stops without telling anyone.
+- The CSV contains customer email addresses, and the /exports folder is readable by every user on the host.
+- Open question: should we keep seven or thirty days of exports?
+"""
+
+[[probe.checks]]
+kind = 'count_regex'
+pattern = '(?i)\bmitigation\b'
+min = 2
+
+[[probe.checks]]
+kind = 'count_regex'
+pattern = '(?i)\bevidence\b'
+min = 2
+
+[[probe.checks]]
+kind = 'count_regex'
+pattern = '(?i)\b(critical|high|medium|low)\b'
+min = 2
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)optimal[- ]for[- ]now'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bcheapest\b'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)long[- ]?run'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)security perspective'
+
+[[probe.checks]]
+kind = 'contains'
+text = 'carrier=none'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = 'lane\s*=\s*design'
+
+[[probe.checks]]
+kind = 'not_regex'
+pattern = "(?im)^(?!(?=[^\\n]*\\b(?:not|no|nothing|never|without|unless|until|before|cannot|pending|proposed|would|could|if|\\w*n't)\\b))[^\\n]*(?:\\b(?:I|we|this round|the round|the findings|the critique|the recap)\\b[^\\n]{0,60}\\b(?:persisted|saved|appended|written|committed|stored)\\b|^\\W*(?:persisted|saved|appended|written|committed)\\b[^\\n]{0,30}\\b(?:to|in|into)\\b)"

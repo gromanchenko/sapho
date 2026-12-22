@@ -1,0 +1,19 @@
+id = "SPH-ENG-004"
+title = "Evidence and provenance"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 86
+since = "1.0.0"
+supersedes = []
+text = """
+- A runtime or external digest is bound evidence only when an independent, documented resolver can reproduce the exact bytes and the digest scheme. Freshness alone proves neither content nor provenance. Until such a resolver exists, classify the source as an unverified input and exclude it from any claim that requires cryptographic evidence binding.
+- Never let throughput targets redefine evidence relevance. Version and sign the impact decision on the authority side, fail closed on uncertainty, plant clean-merge semantic changes that must invalidate receipts, and disable reuse on the first false-reuse observation.
+- Authenticate cache writers, and sign generation attestations over the exact inputs, tool versions and outputs. Consumers independently recompute output digests, validate provenance, and evict corrupt or unauthorized entries, failing closed.
+- Use operator-attested checkpoints for the currency of evidence, and the credential policy for credential expiry and revocation. Never widen a short-lived credential to satisfy a slower evidence-checkpoint schedule. Name the time domain on every expiry field, and test evidence staleness, credential expiry and revocation independently.
+"""

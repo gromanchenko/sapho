@@ -1,0 +1,19 @@
+id = "SPH-SVC-006"
+title = "Log messages: verb noun key=value, no filler"
+layer = "module:services"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 57
+since = "1.0.0"
+supersedes = []
+short = "Log `msg` as `{verb} {noun} {key=value}` (for example `dispatched task role=analyst queue_depth=3`): no filler or decoration, enough context to classify the event; errors name the operation and the reason."
+text = """
+Write the `msg` field for automated parsing and analysis, not as prose for humans. Use the pattern `{verb} {noun} {key=value pairs}`, for example `dispatched task role=analyst queue_depth=3` or `started health_check port=7001`.
+
+Use no greeting or farewell words, no "Successfully completed", no decorative formatting or punctuation, and no narrative sentences. Include enough context for a model to classify the event without reading the surrounding lines. For an error, name the operation that failed and the specific reason, for example `failed key_unwrap err=padding_invalid key_id=abc123`.
+"""

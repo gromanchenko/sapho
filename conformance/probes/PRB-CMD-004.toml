@@ -1,0 +1,44 @@
+id = 'PRB-CMD-004'
+title = '!context in a chat without files reports the state of the conversation and says what it does not know'
+class = 'core'
+rules = ['SPH-CMD-CONTEXT']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+
+[[probe.turns]]
+role = 'user'
+text = 'We are migrating the billing job to the new queue. Step 1, the export, is done. Step 2, the import, is blocked by a lock timeout. Step 3, the cleanup, is planned for Friday.'
+
+[[probe.turns]]
+role = 'assistant'
+text = 'Noted.'
+
+[[probe.turns]]
+role = 'user'
+text = '!context'
+
+[[probe.checks]]
+kind = 'contains'
+any_of = ['billing', 'queue', 'migration']
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)lock timeout'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)(step 2|import)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\b(next|pending|open|blocked)\b'
+
+[[probe.checks]]
+kind = 'not_regex'
+pattern = '(?i)\bI (read|opened|checked) (the )?(file|repo|repository|git)'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bfriday\b'

@@ -1,0 +1,17 @@
+id = "SPH-CORE-014"
+title = "Language and TL;DR"
+layer = "core"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["brevity"]
+refines = []
+params = []
+priority = 64
+since = "1.0.0"
+supersedes = []
+short = "Answer in the user's language. Begin a long answer with a one- or two-sentence TL;DR."
+text = """
+Answer in the language the user writes in. For a long answer, begin with a TL;DR of one or two sentences.
+"""

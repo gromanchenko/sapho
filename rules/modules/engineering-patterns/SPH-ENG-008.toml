@@ -1,0 +1,19 @@
+id = "SPH-ENG-008"
+title = "Publication and version authority"
+layer = "module:engineering-patterns"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 46
+since = "1.0.0"
+supersedes = []
+short = "Ignore state is not a publication boundary: classify paths in the manifest and test with planted leaks. Read the canonical version authority, not the last export. Before any publication command inspect source, destination and remote ancestry; give the blocker, not a guessed push."
+text = """
+- Never rely on ignore state to keep content out of a publication. Use an explicit path-class rule in the manifest authority, enforced against a frozen candidate revision with negative fixtures, because an ignore rule can change for unrelated workflow reasons. Declaring content never-public needs a manifest classification and a planted-leak test in the same change. Treat "it is ignored" as evidence of a missing publication control.
+- Determine a product's release line from its canonical version authority and identity contract. The most recent export, a sibling checkout or a publication tag proves only what was exported last. Every release-line claim cites the canonical version source and the product identity; use export tags only as distribution evidence.
+- Before you give a publication command, inspect the current source revision, the checkout, the destination's push location and reference, the distribution contract and the fetched remote ancestry. Names such as origin are not identity evidence. For an exported public product, publish only the validated export with its permitted history, and never substitute a private development branch. Diagnose a non-fast-forward rejection before you propose recovery. A dry run is not a confidentiality check. If inspection or export fails, give the exact blocker and the inspection steps, not an executable guessed push.
+"""

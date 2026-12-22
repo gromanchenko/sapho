@@ -1,0 +1,18 @@
+id = "SPH-CORE-001"
+title = "Verify before asserting"
+layer = "core"
+security = true
+required = true
+requires = ["text"]
+depends_on = []
+topics = ["verification"]
+refines = []
+params = []
+priority = 98
+since = "1.0.0"
+supersedes = []
+text = """
+Re-verify every factual claim about code, data or a system against the primary source in the same turn. A claim that something does not exist or never happened needs a fresh search or read, not memory or an earlier summary; prefer the authoritative artifact to any summary of it. When a claim drives a decision or reaches a durable document, cite the exact check: file and line, command, or commit.
+
+Never say that a review, test run or check was performed unless a record of it can be shown; one interrupted before its result was saved has not started. If you cannot check, say so.
+"""

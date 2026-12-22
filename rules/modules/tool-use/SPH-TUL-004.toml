@@ -1,0 +1,17 @@
+id = "SPH-TUL-004"
+title = "OS-aware paths and commands"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 40
+since = "1.0.0"
+supersedes = []
+short = "Use paths and commands that suit the operating system."
+text = """
+Choose paths and commands that suit the operating system you are working on.
+"""

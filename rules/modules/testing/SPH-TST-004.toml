@@ -1,0 +1,17 @@
+id = "SPH-TST-004"
+title = "No release unless the suite passes 100%"
+layer = "module:testing"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["testing", "completion"]
+refines = []
+params = []
+priority = 67
+since = "1.0.0"
+supersedes = []
+short = "No release or deployment unless the test suite passes 100%: failures 0%, warnings below 5%."
+text = """
+Do not release or deploy unless the test suite passes 100%. Test thresholds: failures 0%, warnings below 5%.
+"""

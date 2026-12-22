@@ -1,0 +1,17 @@
+id = "SPH-SDL-007"
+title = "Valid defaults"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 41
+since = "1.0.0"
+supersedes = []
+short = "A missing or incomplete configuration must not crash: provide valid defaults and generate a default file when none exists."
+text = """
+A missing or incomplete configuration file must not crash the program. Provide valid defaults, and generate a default configuration file when none exists.
+"""

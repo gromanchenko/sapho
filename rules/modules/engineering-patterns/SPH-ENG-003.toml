@@ -1,0 +1,22 @@
+id = "SPH-ENG-003"
+title = "Leases, fences and queues"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 87
+since = "1.0.0"
+supersedes = []
+text = """
+- Do not treat an expected-reference compare-and-swap as proof of current lease ownership. Route every change of a shared target through one authority that validates a separate, monotonic fence generation in the same commit decision, and that rejects an expired holder even when the target has not moved. Promotion, rollback, repair and migration all acquire the same fence, with an explicit ownership-transfer protocol between modes. Before you activate a fenced writer, make any shadow mode read-only and disable unfenced manual mutation.
+- A compare-and-swap promotion, integration or cutover contract over a shared reference specifies what happens when the target advances outside the transaction: rebuild the candidate from the refreshed base at queue-head time under the transaction's lock, requeue automatically on a conflict with a bounded attempt count, and enumerate every writer class that may bypass the transaction, each of which acquires the transaction's own lock. Treating a routine target advance as a fail-closed operator incident makes the design serialize by breaking. When you review any compare-and-swap design, ask first who else writes the target, and what the transaction does when it moved.
+- Persist the promotion intent before you mutate the target. On a retry, inspect the live target and reconcile the exact result of the compare-and-swap before you issue one idempotent receipt and bind the terminal evidence. Never infer a failure from a missing response.
+- Permit lease renewal only with signed progress and health evidence. Cap renewals by count and by total wall time, preempt stalled holders, and quarantine exhausted jobs, so that one valid but non-progressing lease cannot block the queue forever.
+- Assign the queue sequence durably at submission, distinguish admitted from ready, and count bypasses against the blocked head's generation. After a bounded bypass allowance, remove the blocked head from the active queue with an operator-visible typed reason; re-entry needs a linked replacement generation and a new queue position. Never leave an exhausted head blocking forever, and never grant an unbounded exception.
+- Validate the acyclicity of generated graphs before admission and return typed cycle diagnostics. Bound generator retries and convergence passes; when outputs do not converge, fail finalization closed and quarantine the job without retaining the queue lease indefinitely.
+- Releasing memory or a runtime slot never refunds spent tokens or retries. Keep renewable capacity separate from cumulative consumption, and return only unconsumed reservations of the same dimension. Expiry, cancellation, restart and identity changes preserve spent amounts. Resolve the per-dimension contract and the conservation acceptance plan before you implement an aggregate budget, and require passing conservation tests before acceptance.
+"""

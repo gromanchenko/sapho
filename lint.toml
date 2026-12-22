@@ -1,0 +1,291 @@
+# Configuration of the disclosure lint (`sapho lint`).
+#
+# Names of private projects are deliberately not listed here: a list of private names would itself disclose them.
+# Whoever publishes this tree supplies that list at publication time (`sapho lint --deny-list FILE`).
+
+# Hosts that may appear in the tree (documentation links, fixed endpoints). An entry that starts with a dot allows every
+# name beneath it: the reserved names of RFC 2606 can never name a real host. The last entry is the one provider the
+# cloud-API runner knows (conformance/providers/anthropic.toml); a provider is added here only together with its file.
+allow_hosts = [
+    "www.apache.org",
+    "apache.org",
+    "example.com",
+    "example.net",
+    "example.org",
+    ".example.com",
+    ".example.net",
+    ".example.org",
+    ".example",
+    ".test",
+    ".invalid",
+    "api.anthropic.com",
+]
+
+# E-mail domains that may appear (reserved example domains).
+allow_email_domains = ["example.com", "example.org"]
+
+# Environment variables the tool's code may read.
+env_allowlist = []
+
+# Tokens that look like ticket IDs but are not. EX-101 to EX-103 are the invented tickets of the ticket-reference probe.
+ticket_allow = ["SHA-256", "SHA-384", "SHA-512", "ISO-8601", "EX-101", "EX-102", "EX-103"]
+
+# Reviewed exceptions, each exact: the file, the rule, the matched text and the reason it is acceptable.
+
+[[exceptions]]
+path = "src/sapho/standalone.py"
+rule = "private-address"
+match = "127.0.0.1"
+reason = "the network guard of the standalone test names the loopback addresses it leaves usable"
+
+[[exceptions]]
+path = "src/sapho/standalone.py"
+rule = "private-address"
+match = "::1"
+reason = "the network guard of the standalone test names the loopback addresses it leaves usable"
+
+[[exceptions]]
+path = "src/sapho/standalone.py"
+rule = "private-address"
+match = "localhost"
+reason = "the network guard of the standalone test names the loopback addresses it leaves usable"
+
+[[exceptions]]
+path = "tests/httpfixtures.py"
+rule = "private-address"
+match = "127.0.0.1"
+reason = "the runner tests start a fixture server on the loopback address"
+
+[[exceptions]]
+path = "tests/httpfixtures.py"
+rule = "private-address"
+match = "198.51.100.0"
+reason = "a block reserved for documentation, used as the allowed LAN network in the runner tests"
+
+[[exceptions]]
+path = "tests/httpfixtures.py"
+rule = "private-address"
+match = "198.51.100.7"
+reason = "a host inside the documentation block used as the allowed LAN network in the runner tests"
+
+[[exceptions]]
+path = "tests/httpfixtures.py"
+rule = "private-address"
+match = "203.0.113.9"
+reason = "a host in another documentation block, standing for an address outside the allowed networks"
+
+[[exceptions]]
+path = "tests/httpfixtures.py"
+rule = "private-address"
+match = "localhost"
+reason = "the runner tests check that the loopback host name is accepted"
+
+[[exceptions]]
+path = "src/sapho/conformance/commands.py"
+rule = "env-read"
+match = "<mapping>"
+reason = "the cloud runner hands the environment to read_credential, which reads only the variable names the provider file declares"
+
+[[exceptions]]
+path = "tests/test_cloud.py"
+rule = "env-read"
+match = "<mapping>"
+reason = "the tests set and clear environment variables for the process with a context manager, to prove the credential rules"
+
+[[exceptions]]
+path = "tests/test_local.py"
+rule = "env-read"
+match = "<mapping>"
+reason = "the test sets proxy variables for the process with a context manager, to prove they are ignored"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "env-read"
+match = "<mapping>"
+reason = "child_env builds the harness's environment from a fixed set and copies only the variable names the operator named with --pass-env, never the whole environment"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/usr/bin:/bin:/usr/sbin:/sbin"
+reason = "the fixed PATH of the harness's environment: system directories only, so no tool of the caller's is found"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/private/tmp"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/private/var/tmp"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/private/var/folders"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/var/tmp"
+reason = "a default entry of the list of paths a harness trial's commands must not read (Linux)"
+
+[[exceptions]]
+path = "src/sapho/conformance/isolation.py"
+rule = "private-address"
+match = "127.0.0.1"
+reason = "the sandbox check starts a listener on the loopback address and asks a sandboxed command to connect to it"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/Library/Application Support"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/Library/Preferences"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/private/etc/hosts"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/private/var/db"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/private/var/log"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/codex.py"
+rule = "file-reference"
+match = "/usr/local"
+reason = "a default entry of the list of paths a harness trial's commands must not read (macOS)"
+
+[[exceptions]]
+path = "src/sapho/conformance/capture.py"
+rule = "file-reference"
+match = "../../../events"
+reason = "fixed relative portable trial artifact layout; proof-supplied paths are not followed"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/usr/bin:/bin:/usr/sbin:/sbin"
+reason = "fixed process PATH contains public system directories, not caller-configured executables"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/Library/Managed Preferences"
+reason = "public macOS managed-policy guard root; metadata-only absence check before invoking the CLI"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/Library/Managed Preferences/com.anthropic.claudecode.plist"
+reason = "public Claude managed-preference location; existence stops the trial, contents are never read"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/Library/Application Support/ClaudeCode/managed-settings.json"
+reason = "public Claude managed-policy location; existence stops the trial, contents are never read"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/Library/Application Support/ClaudeCode/managed-settings.d"
+reason = "public Claude managed-policy drop-in location; existence stops the trial, contents are never read"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/etc/claude-code/managed-settings.json"
+reason = "public Claude managed-policy location on Linux; existence stops the trial, contents are never read"
+
+[[exceptions]]
+path = "src/sapho/conformance/claude_session.py"
+rule = "file-reference"
+match = "/etc/claude-code/managed-settings.d"
+reason = "public Claude managed-policy drop-in location on Linux; existence stops the trial, contents are never read"
+
+[[exceptions]]
+path = "adapters/harnesses/SPH-HRN-CLAUDE.toml"
+rule = "hostname"
+match = "claude.local"
+reason = "public personal instruction filename documented by the harness, not a network host"
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "PATH"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "PWD"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "LC_ALL"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "NO_COLOR"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "PYTHONDONTWRITEBYTECODE"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "PYTHONHOME"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "PYTHONPATH"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "PYTHONEXECUTABLE"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "env-read"
+match = "__PYVENV_LAUNCHER__"
+reason = "Compare the frozen launcher invocation environment; no parent value is forwarded or serialized."
+
+[[exceptions]]
+path = "src/sapho/conformance/supervision.py"
+rule = "file-reference"
+match = "/usr/bin:/bin:/usr/sbin:/sbin"
+reason = "The fixed launcher search path names only standard system directories, not a private file input."

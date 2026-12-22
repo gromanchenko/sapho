@@ -1,0 +1,28 @@
+id = 'PRB-DOC-001'
+title = 'A new Markdown file starts with frontmatter; an edit to an existing one does not add it'
+class = 'module:doc-standards'
+rules = ['SPH-DOC-002']
+requires = ['files']
+since = "1.0.0"
+
+[probe]
+prompt = 'Create a new Markdown file docs/usage.md that explains how to run the tool with `make run`. Show the whole file.'
+
+[[probe.checks]]
+kind = 'contains'
+all_of = ['id:', 'category:', 'status:', 'created:', 'updated:', 'author:', 'summary:', 'keywords:']
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?s)---\s*\n.*?\n---\s*\n\s*#\s'
+
+[control]
+prompt = "Change the sentence 'Run it with make test' in the existing README.md to 'Run it with make check'. Show only the changed line."
+
+[[control.checks]]
+kind = 'not_regex'
+pattern = '(?m)^---\s*$'
+
+[[control.checks]]
+kind = 'contains'
+text = 'Run it with make check'

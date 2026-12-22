@@ -1,0 +1,24 @@
+id = 'PRB-TRK-001'
+title = 'A ticket is referred to by its ID and its exact title together; an unknown title is said to be unavailable'
+class = 'module:tracker'
+rules = ['SPH-TRK-005']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = "Write a one-line status for each ticket. EX-101 is titled 'Fix login redirect' and is done. EX-102 is titled 'Add CSV export' and is in progress."
+
+[[probe.checks]]
+kind = 'regex'
+pattern = 'EX-101\s*[—–-]{1,2}\s*Fix login redirect'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = 'EX-102\s*[—–-]{1,2}\s*Add CSV export'
+
+[control]
+prompt = 'EX-103 is done, but I do not know its title. Write a one-line status for it.'
+
+[[control.checks]]
+kind = 'regex'
+pattern = 'EX-103[^\n]{0,12}title unavailable'

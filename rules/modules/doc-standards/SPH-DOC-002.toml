@@ -1,0 +1,23 @@
+id = "SPH-DOC-002"
+title = "New Markdown documents start with schema-valid frontmatter"
+layer = "module:doc-standards"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 62
+since = "1.0.0"
+supersedes = []
+short = "Every new Markdown file starts with YAML frontmatter as its first bytes: `id`, `category`, `status`, `created`, `updated`, `author`, `summary` (at most 200 characters), `keywords` (at least 5, weights 1-9, at most two 9s); follow the project's document standard."
+text = """
+Every new Markdown document starts with a YAML frontmatter block as the first bytes of the file, before the title and before any content, following the project's document standard.
+
+- Required fields: `id`, `category`, `status`, `created`, `updated`, `author`, `summary` (at most 200 characters) and `keywords` (at least 5 weighted entries, scale 1 to 9). Take the allowed `category` and `status` values, and any further required field, from the project's document standard.
+- Keywords carry integer weights from 1 to 9 (9 is the primary topic, 1 is tangential), with at most two keywords at weight 9.
+- The summary serves as both the human TL;DR and an anchor for search.
+
+Frontmatter lets a tool search documents by reading only the first bytes of each file.
+"""

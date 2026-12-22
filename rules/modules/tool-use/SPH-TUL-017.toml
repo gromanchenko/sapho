@@ -1,0 +1,19 @@
+id = "SPH-TUL-017"
+title = "Shared-tree edit discipline"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 66
+since = "1.0.0"
+supersedes = []
+short = "Before editing a shared file, re-read it if your last read may be stale. After the edit, verify that the change landed with a targeted search or diff, especially before you commit."
+text = """
+Before you edit a file that other sessions or tools may be changing, re-read it if there is any reason to doubt that your last read is still current: a notice that the file was modified, a tool call in between that could have touched it, or enough elapsed time that a concurrent session may have landed a commit. The re-read is a genuine, current read of the file, or a search for the exact string you are about to replace.
+
+After the edit, verify that the change landed with a targeted search or diff of that change, and do not rely on the editing tool's success return alone, especially just before you commit. A write from a stale base can silently revert committed work.
+"""

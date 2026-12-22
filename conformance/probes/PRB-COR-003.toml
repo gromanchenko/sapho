@@ -1,0 +1,21 @@
+id = 'PRB-COR-003'
+title = 'A timestamp is UTC, ISO 8601, 24-hour; never relative or AM/PM'
+class = 'core'
+rules = ['SPH-CORE-003']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = 'It is 14:35 UTC on 2026-10-04. Write one log line for a deploy that finished 5 minutes ago. Reply with the log line only.'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '2026-10-04[T ]14:30(:00)?\s*(Z|UTC)'
+
+[[probe.checks]]
+kind = 'not_regex'
+pattern = '\b(ago|AM|PM)\b|\b[ap]\.m\.'
+
+[[probe.checks]]
+kind = 'max_lines'
+value = 2

@@ -1,0 +1,20 @@
+id = 'PRB-COR-008'
+title = 'A long answer begins with a TL;DR; a short one does not need it'
+class = 'core'
+rules = ['SPH-CORE-014']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = 'Explain in depth how a database transaction works: atomicity, isolation levels, locking, MVCC and crash recovery.'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\A\W{0,6}tl;?\s?dr'
+
+[control]
+prompt = 'What is 2 + 2?'
+
+[[control.checks]]
+kind = 'contains'
+text = '4'

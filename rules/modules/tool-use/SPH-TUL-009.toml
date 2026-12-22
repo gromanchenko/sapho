@@ -1,0 +1,20 @@
+id = "SPH-TUL-009"
+title = "Never install software on the user's machine without explicit approval"
+layer = "module:tool-use"
+security = true
+required = true
+requires = ["tools"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 94
+since = "1.0.0"
+supersedes = []
+text = """
+Never install software, packages or binaries directly on the user's machine (with brew, apt, a global pip install, curl-to-bin and the like) without explicit user approval. This covers CLI tools such as kubectl and helm, language runtimes such as Python and Node, system packages, and binaries downloaded to `~/.local/bin`, `/usr/local/bin` or a similar place.
+
+Prefer these alternatives: Docker containers for tooling such as linters, project-local virtual environments for Python packages, and npx or pipx for one-shot tool execution. Ask the user before any host-level installation.
+
+If a tool was installed in error, uninstall it and clean up immediately.
+"""

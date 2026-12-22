@@ -1,0 +1,19 @@
+id = "SPH-TUL-008"
+title = "Run CLI commands with pagers disabled"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 56
+since = "1.0.0"
+supersedes = []
+short = "Run every CLI command with pagers disabled: set `GIT_PAGER=cat`, `PAGER=cat` and `AWS_PAGER=\"\"`, use `--no-pager` or `--no-cli-pager`, or append `| cat`."
+text = """
+Run every CLI command with pagers disabled. Many tools (such as git, aws, less and man) page their output interactively, which blocks automation until someone presses `q` and makes terminal sessions hang.
+
+Before any CLI call, set `AWS_PAGER=""`, `GIT_PAGER=cat` and `PAGER=cat`. Per tool: `git --no-pager <command>` or `git <command> | cat`, and `aws <command> --no-cli-pager`. For any command that may page, append `| cat`.
+"""

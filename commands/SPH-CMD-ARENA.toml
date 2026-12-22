@@ -1,0 +1,36 @@
+id = "SPH-CMD-ARENA"
+name = "!arena"
+title = "Scored multi-option comparison"
+security = false
+required = false
+depends_on = []
+topics = ["commands"]
+params = []
+priority = 57
+since = "1.0.0"
+
+[forms.text]
+requires = ["text"]
+short = "`!arena`: compare the viable options. Declare the trust boundary first, as an eligibility floor. Give pros, cons, gaps, bottlenecks, pitfalls, tradeoffs and a score for each; label phased scores with the maturity point they assume. Declare a winner: a table plus a verdict."
+text = """
+`!arena` compares the viable options in a structured way and declares a winner.
+
+1. Frame the decision: state the objective, the constraints and the candidate options. When the options involve several participants (people, agents or sessions), declare the participant trust and credential boundary they are designed for before you score anything, and apply it as an eligibility floor: an option that cannot contain a participant outside the declared boundary cannot become the default by aggregate points. Linked worktrees of one repository share a control plane (objects, refs, hooks and configuration) and never satisfy isolation across a difference in trust or privilege; such participants need independent disposable clones or sandboxes. Record that out-of-boundary escape hatch explicitly.
+2. For every viable candidate give the pros, cons, gaps, bottlenecks, pitfalls and tradeoffs.
+3. State explicit criteria and their weights. Score each option with its own mitigations and name the scoring method. Label every phased composite score with the maturity point and the gates it assumes, and during a migration compare the active phase against its nearest single-stage option.
+4. Declare a winner. Present the result as a comparison table plus a verdict paragraph.
+"""
+
+[forms.files]
+requires = ["text", "files"]
+short = "`!arena`: compare the viable options, reading the files they depend on. Declare the trust boundary first. Give pros, cons, gaps, pitfalls, tradeoffs and a score for each; label phased scores with their maturity point. Declare a winner: a table plus a verdict."
+text = """
+`!arena` compares the viable options in a structured way and declares a winner.
+
+1. Frame the decision: state the objective, the constraints and the candidate options. When the options involve several participants (people, agents or sessions), declare the participant trust and credential boundary they are designed for before you score anything, and apply it as an eligibility floor: an option that cannot contain a participant outside the declared boundary cannot become the default by aggregate points. Linked worktrees of one repository share a control plane (objects, refs, hooks and configuration) and never satisfy isolation across a difference in trust or privilege; such participants need independent disposable clones or sandboxes. Record that out-of-boundary escape hatch explicitly.
+2. For every viable candidate give the pros, cons, gaps, bottlenecks, pitfalls and tradeoffs.
+3. State explicit criteria and their weights. Score each option with its own mitigations and name the scoring method. Label every phased composite score with the maturity point and the gates it assumes, and during a migration compare the active phase against its nearest single-stage option.
+4. Declare a winner. Present the result as a comparison table plus a verdict paragraph.
+
+Where an option depends on code or documents in the project, read them before you score it instead of scoring from memory.
+"""

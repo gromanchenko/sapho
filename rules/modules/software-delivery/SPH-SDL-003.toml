@@ -1,0 +1,17 @@
+id = "SPH-SDL-003"
+title = "Single-purpose modules"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 42
+since = "1.0.0"
+supersedes = []
+short = "Every module has one clear purpose: core logic, user interface and utilities live apart."
+text = """
+Give every module one clear purpose. Keep core logic, user interface and utilities in separate modules, and do not let a file collect unrelated responsibilities.
+"""

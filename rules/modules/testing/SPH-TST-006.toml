@@ -1,0 +1,17 @@
+id = "SPH-TST-006"
+title = "Refactors need a behavior-preservation check"
+layer = "module:testing"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["testing", "verification"]
+refines = []
+params = []
+priority = 49
+since = "1.0.0"
+supersedes = []
+short = "Refactors: run the affected tests before and after and diff the results; any new failure blocks the refactor."
+text = """
+A refactor needs a behavior-preservation check: run the affected test suites before the refactor and again after it, and diff the results. Any new failure blocks the refactor.
+"""

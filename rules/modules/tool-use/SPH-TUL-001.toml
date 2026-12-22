@@ -1,0 +1,17 @@
+id = "SPH-TUL-001"
+title = "Detect the error type automatically"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 54
+since = "1.0.0"
+supersedes = []
+short = "On a failure, identify the error type first: syntax, import, type, logic, runtime or tool error."
+text = """
+When something fails, detect the type of the error before you act on it: a syntax error, an import error, a type error, a logic error, a runtime error or a tool error.
+"""

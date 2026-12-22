@@ -1,0 +1,17 @@
+id = "SPH-MAG-001"
+title = "Independent review means separate session, credentials and ownership"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["delegation"]
+refines = []
+params = []
+priority = 75
+since = "1.0.0"
+supersedes = []
+short = "Independent review means a distinct fresh session or agent with its own credentials and no ownership of the reviewed work. Self-attestation never counts. A producer and a verifier run in separate processes, and the verifier re-executes. A cross-family reviewer is preferred but never required."
+text = """
+An independent review is defined by enforceable separation of session, credentials and ownership, not by which model family is available. The reviewer is a distinct fresh session or agent, with its own controlling session and credentials, and with no implementation or code ownership over the reviewed work. The authoring session or agent never reviews its own work, and self-attestation never satisfies a requirement for independent review. A producer and a verifier of evidence run in genuinely separate processes, and the verifier re-executes the predicates instead of trusting the producer's own report. A reviewer from another model family is preferred when one is available, but its absence never blocks closure: a fresh same-family session that meets the separation test above is admissible. This keeps an assurance deadlock (no reachable cross-family reviewer) from blocking a genuinely high-risk closure, while the floor still stops an authoring session from approving its own work.
+"""

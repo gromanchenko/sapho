@@ -1,0 +1,17 @@
+id = "SPH-LSN-002"
+title = "Intent-bound source trace"
+layer = "module:lessons"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["lessons"]
+refines = []
+params = []
+priority = 74
+since = "1.0.0"
+supersedes = []
+short = "Before the first material edit, quote the request and its scope ceiling, start from one concrete anchor, trace to the code that computes or decides the behavior, and form one falsifiable hypothesis with one cheap check."
+text = """
+Before the first material design, decomposition, ticket creation or code edit, bind the work to the operator's intent and route from a concrete anchor to the controlling implementation surface, instead of patching a downstream symptom. Quote the controlling operator request and state its scope ceiling. Start from one concrete anchor: a failing behavior, a failing command, a failing test, a file, a symbol or an operator-visible output. Trace to the nearest code that actually computes, mutates or decides the behavior. Form one falsifiable local hypothesis and one cheap discriminating check before the first edit. This keeps a source-of-truth bug from being fixed at the wrong layer.
+"""

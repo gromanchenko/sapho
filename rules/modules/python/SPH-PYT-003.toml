@@ -1,0 +1,17 @@
+id = "SPH-PYT-003"
+title = "Project layout and tooling"
+layer = "module:python"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 46
+since = "1.0.0"
+supersedes = []
+short = "Python projects: `src/` layout, dependencies in `pyproject.toml`, `pytest` for tests, `ruff` or `black` for formatting."
+text = """
+Structure a Python project with a `src/` layout and a `pyproject.toml` that declares its dependencies. Test with `pytest` and format with `ruff` or `black`.
+"""

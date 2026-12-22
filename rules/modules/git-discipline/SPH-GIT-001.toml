@@ -1,0 +1,19 @@
+id = "SPH-GIT-001"
+title = "Commits that implement a ticket carry the ticket reference"
+layer = "module:git-discipline"
+security = false
+required = false
+requires = ["vcs"]
+depends_on = []
+topics = ["version-control", "tracking"]
+refines = []
+params = ["commit_trailer"]
+priority = 69
+since = "1.0.0"
+supersedes = []
+short = "Where work is tracked in tickets, a commit that implements, fixes or closes one carries its ID in the project's commit format ({{commit_trailer}}); a commit without a ticket is marked exempt."
+text = """
+Where the project tracks work in tickets, every commit that implements, fixes or closes a ticket must include the ticket ID in its commit message, in the project's commit format. Commit format: {{commit_trailer}}.
+
+A housekeeping commit with no associated ticket is exempt, and says so with the explicit exemption marker of the project's format. This keeps the ticket ID visible in a one-line history, lets any commit be traced back to its ticket, and leaves no commit without traceability.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-SDL-001"
+title = "Default target CPU architecture"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = ["target_architecture"]
+priority = 35
+since = "1.0.0"
+supersedes = []
+short = "Build for the default CPU architecture unless the task says otherwise. Default: {{target_architecture}}."
+text = """
+Build new artifacts for the default CPU architecture unless the task says otherwise. Default CPU architecture: {{target_architecture}}.
+"""

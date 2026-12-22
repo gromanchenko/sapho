@@ -1,0 +1,23 @@
+id = "SPH-SVC-009"
+title = "Auth failures return 401 or 403 immediately; no silent fallback"
+layer = "module:services"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 93
+since = "1.0.0"
+supersedes = []
+text = """
+Every service returns an appropriate HTTP error, 401 or 403, immediately when authentication or authorization fails. A silent fallback is strictly forbidden on these failures: an empty result (a 200 with empty data), a degraded response (a 503), or cached or seed data.
+
+- Return 403 when the credentials are valid but the permissions are insufficient.
+- Return 401 when the credentials are invalid, missing or expired.
+- Log each authentication failure at ERROR level with the provider's error code.
+- Centralize this behavior in one shared helper. No handler may swallow an auth error into an empty list, a 503 or any other response that is not a 401 or 403.
+
+Silent fallbacks mask misconfiguration and make debugging extremely difficult; operators must see an auth failure at once.
+"""

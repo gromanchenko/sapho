@@ -1,0 +1,17 @@
+id = "SPH-SDL-031"
+title = "A design retires the rule it contradicts"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 46
+since = "1.0.0"
+supersedes = []
+short = "A design that contradicts a standing rule states which rule governs during migration and updates or retires that rule in the same change."
+text = """
+When a design forbids as routine something that the project's standing rules require, the design itself must state which rule governs during the migration and must include updating or retiring the standing rule in its acceptance criteria. Two live rules that contradict each other produce divergent behavior.
+"""

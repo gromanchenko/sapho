@@ -1,0 +1,28 @@
+id = "SPH-LSN-001"
+title = "Produce a Lessons Learned document after implementation, critique or bugfix cycles"
+layer = "module:lessons"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["lessons"]
+refines = []
+params = ["lessons_dir"]
+priority = 47
+since = "1.0.0"
+supersedes = []
+short = "Where lessons are kept ({{lessons_dir}}), write a Lessons Learned document after each implementation, critique or bug-fix cycle that went wrong: one-sentence theses covering what was done, what went wrong, the correct pattern and runnable evidence of prevention."
+text = """
+Where the project keeps lessons (lessons directory: {{lessons_dir}}), after any implementation, critique or bug-fixing cycle produce an LLM-optimized Lessons Learned document and save it in that directory with full frontmatter. It is the canonical artifact for preventing recurrence of discovered issues.
+
+Each finding is one short, precisely phrased thesis (one declarative sentence) that covers four items:
+
+1. What was done: the action or change made (an implementation, a fix, a refactor).
+2. What went wrong: the exact defect, drift or gap, with its root cause in one sentence.
+3. How it should have been implemented: the correct pattern or constraint that would have prevented the issue.
+4. Evidence of prevention: a concrete, verifiable artifact (a test node ID, a configuration key, a lint rule, a CI gate name) that enforces the correct behavior from now on.
+
+Format each finding as a standalone `###` subsection labeled `L{N}: <thesis>`, with a body of at most two sentences unless the evidence citation needs more. Evidence must be a real, runnable reference (a test ID, a file path and line, a make target), not a prose description. Write no speculative findings: every thesis is grounded in something that failed or was corrected in the current cycle.
+
+Produce a document for each of these: a critique round that surfaces at least one HIGH or MEDIUM finding; a bug fix that took more than one iteration to close; a governance closure that needed retroactive contract or test alignment; a delivery gate or sanity-check failure that needed a code or configuration change to pass. Short theses fit in context, survive summarization and can be quoted in later sessions; verifiable evidence makes a lesson self-enforcing instead of advisory; a mandatory trigger set keeps routine drift from going undocumented.
+"""

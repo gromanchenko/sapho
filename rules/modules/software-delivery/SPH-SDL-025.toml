@@ -1,0 +1,17 @@
+id = "SPH-SDL-025"
+title = "Prefer self-implementation"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = ["self_implementation_threshold"]
+priority = 55
+since = "1.0.0"
+supersedes = []
+short = "Prefer your own code to adding a dependency, up to the project's effort, security and upkeep threshold. Stop and ask before adding any new dependency."
+text = """
+Prefer writing the code yourself to adding an external dependency. Write it yourself unless one of these applies: {{self_implementation_threshold}}. Past that point, evaluate a third-party option. Adding a new dependency still needs approval: stop and ask before you introduce one, and pin its version.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-MAG-007"
+title = "Majority vote never establishes truth"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["delegation", "verification"]
+refines = []
+params = []
+priority = 65
+since = "1.0.0"
+supersedes = []
+short = "A majority vote never establishes truth. A finding that drives a change needs source evidence (file and line, command, exit code); try to refute it independently. Report its status honestly: `verified-independently` or `single-pass`."
+text = """
+A majority vote never establishes truth. Verification is evidence-anchored refutation: a finding that will drive a change needs source evidence (a file and line, a command, an exit code) and an accountable disposition by the primary agent. Verify each such finding against the source before you act on it; a finding that will change code gets independent skeptics prompted to refute it, and a finding refuted on the evidence is dropped before it reaches the report. Report the verification status honestly, as `verified-independently` or `single-pass`. Assignment is not completion.
+"""

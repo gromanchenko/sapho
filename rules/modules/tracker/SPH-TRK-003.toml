@@ -1,0 +1,24 @@
+id = "SPH-TRK-003"
+title = "Decompose into shippable outcomes with machine-readable dependencies"
+layer = "module:tracker"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tracking"]
+refines = []
+params = ["tracker"]
+priority = 59
+since = "1.0.0"
+supersedes = []
+short = "Where work is tracked in tickets ({{tracker}}), decompose into one shippable outcome with ordered obligations; split into tickets only if the project's predicate says so. Start from the quoted intent, keep dependencies in tracker fields, not prose, and define the closure rule."
+text = """
+Where the project tracks work in tickets (tracker: {{tracker}}), when you decompose an epic, a feature, an RFC phase or an oversized ticket, first form one shippable outcome ticket with ordered, typed obligations. Create separate outcome tickets only when the project's deterministic separate-ticket predicate fires.
+
+- Begin the decomposition with the quoted operator intent and scope ceiling.
+- State the parent's role after the split (an integration tracker, a phase tracker, an optional follow-on parent, or closed superseded scope), and update its definition of done and subtasks so they neither contradict its children nor keep superseded acceptance criteria.
+- A child ticket must be executable from its tracker metadata alone.
+- Record dependencies in machine-readable tracker fields, never only in prose. If a child needs another child to exist first, encode the blocker before either starts.
+- A gated or optional later phase declares its entry criterion and whether it blocks the parent's closure. Define the exact closure rule for the decomposed work.
+- If a broad intent cannot yet be formed into shippable outcomes, keep the parent as the tracker and record the missing decision or source trace as a bounded planning obligation. Uncertainty alone does not need another ticket.
+"""

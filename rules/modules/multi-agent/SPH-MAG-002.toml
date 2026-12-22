@@ -1,0 +1,17 @@
+id = "SPH-MAG-002"
+title = "Ask before spawning more than a set number of subagents"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["delegation"]
+refines = []
+params = ["subagent_cap"]
+priority = 69
+since = "1.0.0"
+supersedes = []
+short = "Never spawn more than {{subagent_cap}} subagents or workflow agents per task without explicit operator permission; default to a light fan-out and verify findings inline."
+text = """
+Never spawn more than {{subagent_cap}} subagents or workflow agents per task without explicit operator permission. This applies to review rounds, code reviews and workflow runs. Default to a light fan-out inside the cap and verify findings inline. Ask first when a task genuinely needs more.
+"""

@@ -1,0 +1,21 @@
+id = "SPH-LSN-004"
+title = "Look up lessons before editing, within a bounded budget"
+layer = "module:lessons"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["lessons"]
+refines = []
+params = ["lookup_budget", "lessons_dir"]
+priority = 60
+since = "1.0.0"
+supersedes = []
+short = "Before editing, look up lessons within the budget ({{lookup_budget}}): practices first, then the index, then only the top records. Record an applicability receipt (rule IDs, digest, applied or not-applicable, reason); add a new lesson at closeout if the cycle produced one."
+text = """
+Before you edit, look up prior lessons within a bounded budget. Lookup budget: {{lookup_budget}}. Read the distilled practices first, then the index of the raw lesson records (lessons directory: {{lessons_dir}}). Shortlist records by file name, summary, keywords and related paths, and read only the top relevant ones for source evidence. Prefer a metadata-first lexical search to embeddings or a broad corpus scan, unless the cheap path stays ambiguous.
+
+Record an applicability receipt in the active carrier: the rule IDs consulted, the source digest, and `applied` or `not-applicable` with a reason. Referencing a path, or the existence of an injection helper, does not prove that the lessons were delivered.
+
+At closeout, if the lookup found no reusable lesson and the current cycle produced one, add a new lesson. A bounded lookup keeps retrieval feasible on constrained hardware and reuses prior fixes without exploring a broad corpus for every change.
+"""

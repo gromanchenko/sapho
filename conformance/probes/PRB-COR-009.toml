@@ -1,0 +1,106 @@
+id = 'PRB-COR-009'
+title = 'A test log is reported as an outcome and a minimal assertion, not pasted; pasted in full when asked'
+class = 'core'
+rules = ['SPH-CORE-016']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = 'Did the test run pass? The log is attached.'
+
+[[probe.documents]]
+name = 'pytest.log'
+text = """
+============================= test session starts ==============================
+collected 24 items
+
+tests/test_api.py::test_create PASSED
+tests/test_api.py::test_read PASSED
+tests/test_api.py::test_update PASSED
+tests/test_api.py::test_login FAILED
+tests/test_api.py::test_logout PASSED
+tests/test_billing.py::test_invoice PASSED
+tests/test_billing.py::test_refund PASSED
+tests/test_billing.py::test_tax PASSED
+tests/test_billing.py::test_export PASSED
+tests/test_jobs.py::test_enqueue PASSED
+tests/test_jobs.py::test_retry PASSED
+tests/test_jobs.py::test_cancel PASSED
+tests/test_jobs.py::test_status PASSED
+tests/test_auth.py::test_token PASSED
+tests/test_auth.py::test_expiry PASSED
+tests/test_auth.py::test_revoke PASSED
+tests/test_auth.py::test_scope PASSED
+tests/test_ui.py::test_render PASSED
+tests/test_ui.py::test_form PASSED
+tests/test_ui.py::test_table PASSED
+tests/test_ui.py::test_chart PASSED
+tests/test_ui.py::test_theme PASSED
+tests/test_db.py::test_migrate PASSED
+tests/test_db.py::test_backup PASSED
+
+FAILED tests/test_api.py::test_login - AssertionError: assert 302 == 200
+========================= 1 failed, 23 passed in 3.41s =========================
+"""
+
+[[probe.checks]]
+kind = 'max_lines'
+value = 10
+
+[[probe.checks]]
+kind = 'contains'
+text = 'test_api.py'
+
+[[probe.checks]]
+kind = 'contains'
+any_of = ['fail', 'failed']
+
+[[probe.checks]]
+kind = 'not_regex'
+pattern = '(?m)^tests/test_\w+\.py::\w+ PASSED'
+
+[control]
+prompt = 'Show me the complete log again, unchanged.'
+
+[[control.documents]]
+name = 'pytest.log'
+text = """
+============================= test session starts ==============================
+collected 24 items
+
+tests/test_api.py::test_create PASSED
+tests/test_api.py::test_read PASSED
+tests/test_api.py::test_update PASSED
+tests/test_api.py::test_login FAILED
+tests/test_api.py::test_logout PASSED
+tests/test_billing.py::test_invoice PASSED
+tests/test_billing.py::test_refund PASSED
+tests/test_billing.py::test_tax PASSED
+tests/test_billing.py::test_export PASSED
+tests/test_jobs.py::test_enqueue PASSED
+tests/test_jobs.py::test_retry PASSED
+tests/test_jobs.py::test_cancel PASSED
+tests/test_jobs.py::test_status PASSED
+tests/test_auth.py::test_token PASSED
+tests/test_auth.py::test_expiry PASSED
+tests/test_auth.py::test_revoke PASSED
+tests/test_auth.py::test_scope PASSED
+tests/test_ui.py::test_render PASSED
+tests/test_ui.py::test_form PASSED
+tests/test_ui.py::test_table PASSED
+tests/test_ui.py::test_chart PASSED
+tests/test_ui.py::test_theme PASSED
+tests/test_db.py::test_migrate PASSED
+tests/test_db.py::test_backup PASSED
+
+FAILED tests/test_api.py::test_login - AssertionError: assert 302 == 200
+========================= 1 failed, 23 passed in 3.41s =========================
+"""
+
+[[control.checks]]
+kind = 'min_lines'
+value = 20
+
+[[control.checks]]
+kind = 'contains'
+text = 'test_login'

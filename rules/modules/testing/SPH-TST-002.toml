@@ -1,0 +1,17 @@
+id = "SPH-TST-002"
+title = "Tests run in CI with mocks and fakes"
+layer = "module:testing"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["testing"]
+refines = []
+params = []
+priority = 52
+since = "1.0.0"
+supersedes = []
+short = "Tests must run in CI: use mocks and fakes for external services, hardware and third-party APIs."
+text = """
+Tests must be executable in a CI/CD environment. Use mocks and fakes for external services, hardware dependencies and third-party APIs.
+"""

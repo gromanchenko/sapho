@@ -1,0 +1,21 @@
+id = "SPH-MAG-009"
+title = "Report assignment, activity, priority and reservation separately"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["delegation"]
+refines = []
+params = []
+priority = 52
+since = "1.0.0"
+supersedes = []
+short = "Report assignment, activity, priority and reservation separately, with the observation time, and mark unknown facts unknown. Assignment is not activity; priority is not a reservation. A handoff completes only after release, acknowledgement and reconciliation."
+text = """
+Report these independently: the ticket or lane, the accepted owner and the exact session, the execution state with the time it was observed, the reserved resource and the actual operation, the release condition, the scheduling priority and the next action. Mark unknown facts as unknown.
+
+Assignment is not activity, priority is not a reservation, and a stopped turn is not a completed ticket. The absence of a worker from one interface or process listing is not proof that every worker or operation has stopped. A handoff is complete only after the outgoing owner releases, the incoming owner acknowledges and canonical ownership is reconciled; a priority change does not transfer a ticket.
+
+Say whose window was released and which resources it covered; never imply that another owner's window was released too. High-priority work wins actual conflicts, but it does not reserve idle resources indefinitely. On a stopped checkpoint, release unused reservations explicitly through the existing coordination channel, with the owner's or the operator's authority, and keep recovery ownership only for an unresolved operation that needs it. Do not force-abort an indivisible mutation. Work that does not conflict continues.
+"""

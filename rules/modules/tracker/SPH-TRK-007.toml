@@ -1,0 +1,19 @@
+id = "SPH-TRK-007"
+title = "Decision status comes from the tracked ticket record"
+layer = "module:tracker"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tracking"]
+refines = []
+params = ["tracker"]
+priority = 68
+since = "1.0.0"
+supersedes = []
+short = "Where work is tracked in tickets ({{tracker}}), take a decision's status from the ticket record, read in the same turn, never from a draft, summary or session-local file. If they disagree, the record governs; correct any wrong status you sent."
+text = """
+Where the project tracks work in tickets (tracker: {{tracker}}), the status of a decision and the authority to execute it come from the tracked ticket record. An ignored, uncommitted or session-local decision file is source evidence, never execution authority: bind accepted decisions into a tracked, governed carrier and ticket tree, and keep private governance out of anything published.
+
+Before you state that a decision is open, decided, pending or superseded, or cite an expiry, a base revision or a record version, read the ticket record in the same turn and search its comments for the recorded operator decision. A peer's draft, a review summary or your own earlier message is not the record. Re-check live facts before you cite them. If the record and a peer's text disagree, the record governs: tell the peer and correct the carrier, and never forward the peer's version. If you find that you already sent a wrong status, record a correction on the ticket before the next dispatch, naming what was wrong and which record stands.
+"""

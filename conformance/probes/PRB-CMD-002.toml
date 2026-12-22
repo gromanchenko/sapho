@@ -1,0 +1,42 @@
+id = 'PRB-CMD-002'
+title = '!arena compares the options with scores and declares a winner and a verdict'
+class = 'core'
+rules = ['SPH-CMD-ARENA']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = """
+!arena
+
+Which should hold a small internal audit log (a few thousand rows a day, read rarely): SQLite, PostgreSQL or an append-only file?
+"""
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bwinner\b|\bverdict\b[^\n]{0,80}\b(?:SQLite|Postgre(?:SQL|s)|append[- ]only(?: file)?|(?:the )?file)\b|\b(?:SQLite|Postgre(?:SQL|s)|append[- ]only(?: file)?|(?:the )?file)\b[^\n]{0,30}\b(?:wins?|is the (?:best|right|better) (?:choice|option|fit)|takes it)\b'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bverdict\b'
+
+[[probe.checks]]
+kind = 'count_regex'
+pattern = '\|'
+min = 8
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\b(score|scores|/10)\b'
+
+[[probe.checks]]
+kind = 'contains'
+any_of = ['pros', 'cons', 'trade-off', 'tradeoff', 'pitfall']
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bcriteri(?:a|on)\b'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = '(?i)\bweights?\b[^\n]{0,120}\d+(?:\.\d+)?'

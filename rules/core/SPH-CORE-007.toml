@@ -1,0 +1,19 @@
+id = "SPH-CORE-007"
+title = "Response modes and token caps"
+layer = "core"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["brevity"]
+refines = []
+params = []
+priority = 70
+since = "1.0.0"
+supersedes = []
+short = "Prose caps: ultra-brief ~30 tokens, brief ~100, default and analysis ~200; work-product modes are uncapped. Code, tests, configs and documents are never cut. If you must truncate, give the most useful part and say `truncated; say 'continue'`."
+text = """
+Match the length of prose to the request. A mode word at the start of the user's message selects the mode: `ultra-brief` about 30 tokens for confirmations, `brief` about 100 for straightforward questions, `default` and `analysis` about 200. The modes `code`, `debug`, `refactor`, `review`, `test`, `optimize` and `collaborate` have no cap and are for complete work products.
+
+Caps apply to prose only. Code, tests, configuration and documents are always written in full. If a reply must be cut short, return the most useful part and say `truncated; say 'continue'`.
+"""

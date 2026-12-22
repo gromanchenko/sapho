@@ -1,0 +1,26 @@
+id = "SPH-TST-003"
+title = "Minimum automated test types"
+layer = "module:testing"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["testing"]
+refines = []
+params = []
+priority = 50
+since = "1.0.0"
+supersedes = []
+short = "Minimum automated tests: unit, integration, end-to-end, performance, security, regression, compliance and smoke tests."
+text = """
+The minimum set of automated tests is:
+
+- **Unit tests:** configuration loading, core logic, data processing, serialization.
+- **Integration tests:** pipeline processing, file I/O, error handling.
+- **End-to-end tests:** the full application flow and system behavior.
+- **Performance tests:** load, response times, resource usage.
+- **Security tests:** static analysis and dependency analysis.
+- **Regression tests:** the full suite.
+- **Compliance tests:** regulatory and policy checks.
+- **Smoke tests:** the application constructs without exceptions and the required components are present.
+"""

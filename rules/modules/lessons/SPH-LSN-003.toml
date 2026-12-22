@@ -1,0 +1,17 @@
+id = "SPH-LSN-003"
+title = "Scope origin: explicit, necessary or inferred"
+layer = "module:lessons"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["lessons"]
+refines = []
+params = []
+priority = 73
+since = "1.0.0"
+supersedes = []
+short = "Classify each proposed outcome as explicit, necessary or inferred. Inferred scope needs explicit operator approval, and local evidence never becomes product scope. An operator correction is authoritative at once: stop and reclassify what is open."
+text = """
+Classify every proposed outcome as `explicit` (the operator asked for it), `necessary` (it is required to deliver what was asked) or `inferred` (you concluded it). Useful or future-facing work is not necessary merely because it is adjacent. Inferred product surface, packaging, distribution, maintenance, support, release blocking or long-lived operations need explicit operator approval before they are admitted, and local or development evidence never becomes product scope by inference. Each candidate in a decomposition declares its scope origin. An explicit operator correction to scope or premise is authoritative at once: stop the affected work and reclassify everything that is still open against the corrected scope before you continue.
+"""

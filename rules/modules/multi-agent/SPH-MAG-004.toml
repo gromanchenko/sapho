@@ -1,0 +1,17 @@
+id = "SPH-MAG-004"
+title = "One owner and one workspace per unit of work"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["delegation"]
+refines = []
+params = []
+priority = 72
+since = "1.0.0"
+supersedes = []
+short = "One owner and one workspace per unit of work. Two agents never implement the same item or share a workspace; parallel writers get isolated workspaces. Coordinate ownership through the authority record."
+text = """
+Every implementation session claims one unit of work and works in exactly one workspace of its own for it, such as a branch or a worktree. Different units of work may run concurrently. Two agents never implement the same unit of work or share one workspace; coordinate ownership through the project's authority record. Parallel agents that mutate files get isolated workspaces: never two writers in one tree.
+"""

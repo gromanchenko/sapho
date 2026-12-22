@@ -1,0 +1,25 @@
+id = "SPH-HRN-CODEX"
+name = "codex"
+title = "Codex"
+file_names = ["AGENTS.md", "AGENTS.override.md"]
+discovery = ["global", "project-root", "nested"]
+override_files = ["AGENTS.override.md"]
+max_bytes = 32768
+reload = "session-start"
+memory_store = "~/.codex/memories"
+memory_managed = false
+install_path = "AGENTS.md"
+target = "agents-md"
+capabilities = ["text", "files", "vcs", "tools", "network"]
+priority = 40
+since = "1.0.0"
+topics = ["adapters"]
+params = []
+short = "Codex reads home and root-to-leaf AGENTS.override.md or AGENTS.md; nearer guidance follows. This render is sized for native project_doc_max_bytes={{max_bytes}}; the default is 32 KiB. Verify complete loading. Global guidance loads separately. Instructions rebuild per run."
+text = """
+This session runs in Codex. It reads `AGENTS.override.md`, or else `AGENTS.md`, from the Codex home directory, then walks from the project root down to the working directory and reads the same pair in each directory, plus any configured fallback file names. Files are concatenated root first, so a file closer to the working directory comes later and wins on a conflict.
+
+This render is sized for `project_doc_max_bytes={{max_bytes}}` in native Codex. The default is 32 KiB (32768 bytes); a larger value must be configured in Codex itself. The project instruction chain is capped by that effective setting; global guidance loads separately in the verified CLI. Once the project cap is reached further project content is omitted. Verify actual global/root/nested discovery and full bodies, rather than treating this adapter value as a change to native configuration. Instructions are rebuilt once per run, which in the terminal interface usually means once per launched session; an edit made during a running task is not proof that it was reloaded.
+
+A file named for a model or a prompt is not discovered by its name. Load it explicitly, or point to it from the personal `AGENTS.md` in the home directory, after checking that no higher-priority `AGENTS.override.md` shadows that pointer.
+"""

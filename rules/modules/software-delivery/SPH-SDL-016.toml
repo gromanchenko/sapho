@@ -1,0 +1,17 @@
+id = "SPH-SDL-016"
+title = "Approval before significant changes"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["completion"]
+refines = []
+params = []
+priority = 72
+since = "1.0.0"
+supersedes = []
+short = "For significant changes: split the work, document the approach, get approval, then implement, test and report."
+text = """
+For a significant change: split the work into logical layers and tasks, document the proposed approach, and get approval before implementing. Then implement, test, and report the final status.
+"""

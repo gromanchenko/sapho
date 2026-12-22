@@ -1,0 +1,20 @@
+id = "SPH-ENG-001"
+title = "Consistency: invariants, idempotency, snapshots and immutable inputs"
+layer = "module:engineering-patterns"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 44
+since = "1.0.0"
+supersedes = []
+short = "Validate cross-record invariants inside the commit transaction. Resolve idempotency (key plus command hash) before mutable checks. Use one snapshot for each integrity verdict. Bind job identity to immutable source digests."
+text = """
+- Validate any invariant that spans records against the same serialized database state that commits the mutation. A per-record version check cannot protect an aggregate graph, quota, uniqueness or conservation invariant. Put planning, aggregate validation and append in one write transaction, or bind the plan to a global revision compare-and-swap that the transaction checks, and test the union of concurrent writes, not only each write in isolation.
+- Resolve an idempotency key together with the canonical command hash before any precondition on mutable state. Return the original typed success for an exact replay, and reject the same key with a different command. Own command identity at the public operation boundary, and test replay for every mutating operation after the canonical state has advanced.
+- Every query that contributes to one integrity verdict observes the same database snapshot. Open one explicit read transaction for the whole verification pass, and test it under a concurrent writer.
+- Resolve a source reference once, atomically, at submission, and bind the immutable commit and tree digests into the job's identity. A later change of the reference creates a linked replacement generation; it never mutates the inputs of an existing job. Key submission idempotency to the work item, the immutable source digest, the policy generation and the submission generation: return the existing job only for an exact duplicate, and create a linked replacement, under typed cancellation rules, when an input has changed.
+"""

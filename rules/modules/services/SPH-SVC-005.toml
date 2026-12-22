@@ -1,0 +1,28 @@
+id = "SPH-SVC-005"
+title = "Structured NDJSON logs with mandatory fields"
+layer = "module:services"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 59
+since = "1.0.0"
+supersedes = []
+short = "Services emit NDJSON logs to stdout or stderr, one JSON object per line, with `ts` (UTC, millisecond precision), `level`, `service` and `msg`; single-line stack traces; level set by an environment variable, default INFO."
+text = """
+Project-owned services emit logs as NDJSON (newline-delimited JSON) to stdout or stderr. Each log line is one complete JSON object terminated by a newline. Production code paths produce no multi-line output and no unstructured text logging.
+
+Mandatory fields:
+
+- `ts`: an ISO-8601 UTC timestamp with at least millisecond precision, such as `2026-03-26T14:32:01.847Z`.
+- `level`: one of `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.
+- `service`: the name of the service.
+- `msg`: a message written for automated parsing and analysis (see the log-message rule).
+
+Optional fields: `trace_id` (a distributed trace identifier, 32 hex characters), `error` (the error type or message, only on ERROR and CRITICAL), `caller` (`module:function:line`, for DEBUG diagnostics) and `extra` (service-specific structured data).
+
+Write a stack trace on a single line, with newlines escaped inside the JSON string. Python services use a small inline JSON formatter without adding a dependency. Make the log level configurable through an environment variable, with `INFO` as the default. Third-party services are exempt.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-CORE-012"
+title = "Scoring notation for negative metrics"
+layer = "core"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 30
+since = "1.0.0"
+supersedes = []
+short = "Score negative metrics on a negative scale, `-x/-10` with at most one decimal (`-8.5/-10`): `-1` nearly inevitable, `-10` absolutely worst; more negative is worse."
+text = """
+When scoring a negative metric, where a more negative score is worse, give a signed negative score on a negative scale: `-x/-10`, with at most one decimal, for example `-8.5/-10`. `-1` means almost inevitable, indistinguishable from a deterministic opinion; `-10` means absolutely worst, close to invented facts. A hallucination level of `-8.9/-10` is terrible: close to random fabrication.
+"""

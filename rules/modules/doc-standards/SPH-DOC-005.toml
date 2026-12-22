@@ -1,0 +1,17 @@
+id = "SPH-DOC-005"
+title = "Durable signatures name the actual executing model"
+layer = "module:doc-standards"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = ["attribution_format"]
+priority = 55
+since = "1.0.0"
+supersedes = []
+short = "Name the actual executing model in durable signatures ({{attribution_format}}), never a product or agent class; keep historical attribution when the model is unknown; never sign another model's identity."
+text = """
+Durable signatures (authorship in frontmatter, file names, review metadata, findings, implementation logs and similar records) name the actual executing model, in this format: {{attribution_format}}. A product or agent class is not a model identity. Preserve historical attribution when the actual model cannot be established. Never sign another model's identity, for example to satisfy a rule that requires a particular reviewer.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-TUL-011"
+title = "Clean up temporary files and processes after a task"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 38
+since = "1.0.0"
+supersedes = []
+short = "After a task, remove the temporary files and stop the processes you created."
+text = """
+After a task, clean up the temporary files and background processes you created.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-SDL-029"
+title = "Change discipline"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["verification"]
+refines = []
+params = []
+priority = 68
+since = "1.0.0"
+supersedes = []
+short = "Inspect nearby code and tests first; reuse existing patterns; keep edits scoped, no unrelated refactors; update docs with behavior changes; test in proportion to risk (narrow test first, then gates); report commands and results."
+text = """
+When you change code: inspect the nearby implementation and tests first; prefer existing patterns, local helpers and dependency injection; keep edits scoped to the task; avoid unrelated refactors; update documentation before or with the code when behavior changes; add or update tests in proportion to the risk; run the narrow relevant test first, then the required gates; and report the validation commands with their pass or fail result.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-MAG-003"
+title = "Cheapest adequate model profile; deep reasoning only at decision boundaries"
+layer = "module:multi-agent"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["delegation"]
+refines = []
+params = []
+priority = 54
+since = "1.0.0"
+supersedes = []
+short = "Start with the cheapest model profile whose measured reliability fits the risk. Use deep reasoning only at decision boundaries (a failed check, conflicting evidence, an auth, security or deployment boundary), then finish the mechanical tail cheaply."
+text = """
+Start with the least expensive model profile whose measured reliability matches the risk class. Engage deep reasoning only at decision boundaries: when a focused check fails, when evidence conflicts, or when the task crosses an authentication, security or deployment boundary. Do not force deep reasoning on mechanical work. After the boundary is resolved, finish the mechanical tail without deep reasoning, or hand it to a cheaper tier. Keep judgment, synthesis and final edits in the primary context, and push volume work down a tier.
+"""

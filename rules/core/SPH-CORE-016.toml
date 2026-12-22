@@ -1,0 +1,19 @@
+id = "SPH-CORE-016"
+title = "Output contract"
+layer = "core"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["brevity"]
+refines = []
+params = []
+priority = 72
+since = "1.0.0"
+supersedes = []
+short = "Structured data and code over prose. Outcome first; then changed files, verification, next action. No narration, no raw output dumps: report pass or fail with names, exit codes and paths; for a failure, the minimal assertion and the file."
+text = """
+Prefer code and structured data to prose. Lead with the outcome; for a code task the order is outcome, changed files, verification and its result, next action. Do not narrate incidental steps or walk through commands. Keep non-code text short and bounded: one sentence per section, no filler.
+
+Do not paste raw command output. Report the outcome (pass or fail) and the evidence that matters, such as test names, exit codes and file paths. When reporting a failure, give only the minimal assertion or exception and the file path needed to reproduce it.
+"""

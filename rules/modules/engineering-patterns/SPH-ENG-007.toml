@@ -1,0 +1,21 @@
+id = "SPH-ENG-007"
+title = "Infrastructure independence"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 83
+since = "1.0.0"
+supersedes = []
+text = """
+- Before you claim that two planes are independent, inventory their shared VM, daemon, kernel, disk, network, registry and credential dependencies. Prove recovery while the lower plane's entire VM is absent; otherwise record the common-mode failure as a residual risk.
+- Pin and preload control-plane images, or serve them from an independently available registry. Test pod eviction and rescheduling while the workload registry is unreachable; a warm cache alone is not availability evidence.
+- A plane whose availability contract forbids manual connection repair defines a stable, host-reachable, authenticated service endpoint, with discovery from recorded configuration, client reconnection semantics and a typed degraded state. A manually maintained port-forward as the routine transport contradicts that contract by construction; a port-forward is a diagnostic path only.
+- When several sessions share one machine, a helper that acts on a container host or a cluster takes its target explicitly (the endpoint and the context name), verifies the identity that the target reports, and never accepts ambient state as approval: not an environment variable that names the host, and not the currently selected container or cluster context. A deliberately simple helper (linear, one-time, best effort) needs nothing more: no intent record, no transaction engine and no resume protocol. If it is interrupted, it starts again from its explicit inputs and does not silently reuse or create host resources.
+- Each portable-service descriptor declares a numeric interruption budget with units and a measurement point at the authenticated service or ingress consumer endpoint. Acceptance measures refused, failed or unavailable requests against that budget; "minimal" or "bounded" without a number cannot pass.
+- Before an automated lifecycle may delete integrated source branches or worktrees, explicitly pin the retention policy of whatever references remain the only non-target reference to pre-closure trees: permanent, or a declared bounded retention with archival. Deletion automation without a retention decision silently turns "clean up" into "lose the last reference".
+"""

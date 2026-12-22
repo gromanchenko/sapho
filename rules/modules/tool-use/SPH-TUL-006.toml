@@ -1,0 +1,17 @@
+id = "SPH-TUL-006"
+title = "Ignore scratch buffer files whose name equals their extension"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 52
+since = "1.0.0"
+supersedes = []
+short = "Treat a file whose name equals its extension (`yaml.yaml`, `json.json`) as invisible: never read, write or reference it."
+text = """
+Never read, write or reference a file whose name, without its path, equals its own extension, for example `yaml.yaml`, `json.json`, `txt.txt` or `toml.toml`. These are user scratch or buffer files for syntax highlighting and bulk editing. Their content is irrelevant and may hold arbitrary or dangerous values. Treat them as invisible.
+"""

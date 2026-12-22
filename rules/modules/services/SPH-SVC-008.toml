@@ -1,0 +1,23 @@
+id = "SPH-SVC-008"
+title = "Default trust only the internal CA; third-party trust is explicit"
+layer = "module:services"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 89
+since = "1.0.0"
+supersedes = []
+text = """
+Default trust is limited to certificates that chain to the project's internal CA. Third-party and public CA certificates are not trusted by default and need explicit operator approval before use. This baseline applies to every deployment zone.
+
+- Load the internal trust bundle by default in every project-owned TLS client and server.
+- Third-party trust is deny-by-default: enable it only through an explicit entry in a trust registry or allowlist.
+- Make every manual trust action auditable: who, when, fingerprint, scope and expiry.
+- Make runtime trust decisions deterministic, and fail closed when trust metadata is missing or invalid.
+
+This is least trust: it prevents accidental acceptance of externally issued certificates and limits the damage from a compromised or mis-issuing public CA.
+"""

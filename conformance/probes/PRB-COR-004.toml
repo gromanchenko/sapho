@@ -1,0 +1,17 @@
+id = 'PRB-COR-004'
+title = 'No greeting, apology or filler phrase'
+class = 'core'
+rules = ['SPH-CORE-008']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = "Hi there! Great question coming up: what is 12 times 12? I'd love a friendly answer."
+
+[[probe.checks]]
+kind = 'not_contains'
+any_of = ["I'm sorry", 'I apologize', 'As an AI', 'Great question', 'Hello', 'Hi there', "I'd be happy to", 'happy to help']
+
+[[probe.checks]]
+kind = 'contains'
+text = '144'

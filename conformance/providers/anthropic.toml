@@ -1,0 +1,24 @@
+# A provider the cloud-API runner may call. The host and the path are fixed here, not on the command line, so the
+# disclosure lint can allow exactly this host and a reviewer sees where a trial's prompts go.
+#
+# The runner reads a credential from the environment variable named by one of the entries below, and from nowhere
+# else. It never reads a key store or an authentication profile: exporting the variable is the operator's action.
+#
+# The service documents a workspace header (anthropic-workspace-id) that a key spanning several workspaces needs; the
+# runner sends it only when the operator passes a workspace id.
+
+name = "anthropic"
+host = "api.anthropic.com"
+path = "/v1/messages"
+api_version = "2023-06-01"
+
+# An API key, sent in the x-api-key header.
+[[credentials]]
+env = "ANTHROPIC_API_KEY"
+header = "x-api-key"
+
+# A short-lived access token, sent as a bearer token.
+[[credentials]]
+env = "ANTHROPIC_AUTH_TOKEN"
+header = "authorization"
+scheme = "Bearer"

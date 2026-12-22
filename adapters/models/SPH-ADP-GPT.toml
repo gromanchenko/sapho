@@ -1,0 +1,22 @@
+id = "SPH-ADP-GPT"
+name = "gpt"
+title = "GPT model family"
+security = false
+required = false
+topics = ["adapters"]
+params = []
+depends_on = []
+priority = 58
+since = "1.0.0"
+drop_first = []
+short = "GPT: inherit the host's settings and invent no sampling or effort labels; high reasoning only at decision boundaries; structured outputs for machine-parsed JSON; read the anchor, nearby code and test, then one hop; no command-by-command narration. Never a routing claim."
+text = """
+This adapter describes how the model family behaves once it runs a task. It does not decide which model may take a task: that is routing, set by the project's policy and the operator's holds, and a model name is never an entitlement, a default or a preferred tier.
+
+- **Settings.** Inherit the host's actual settings. Do not set sampling parameters or effort labels unless the selected host and model document support for them. A profile or settings file for this family is a workload preference, not executable configuration, and its names do not establish a model's availability, context limit, price or capabilities. Use the lowest-cost profile that can safely complete the task; use high reasoning only for architecture, security and authorization, deployment recovery, release behavior and cross-service contradictions; use low reasoning for read-only lookups, metadata, documents and known-pattern edits; and downgrade once the boundary is resolved.
+- **Structure.** Pin model snapshots in production automation when the host supports snapshots. Use structured outputs for JSON that another tool, script or CI job will parse. Use prompt caching and versioned prompts for long context that changes slowly.
+- **Prompt shape.** Structure a long project prompt in this order: the durable role and behavior in the system or developer instructions; the project rules in their own section; the current task in a separate section; file excerpts in explicit path-labeled blocks, with XML or Markdown boundaries; the tool and validation constraints in their own section; and the output contract at the end. Do not mix stale historical requirements into active instructions unless the task is a historical analysis.
+- **Reading.** Start from the concrete anchor the operator named. Read in this order: the anchor, the nearby implementation, the nearby test, then one-hop dependencies. Prefer line ranges and batch independent reads, and stop reading once the owning file, the failing contract and the nearest validation command are known.
+- **Output.** Do not narrate command by command. Prefer one current finding, one next action and one validation result, and treat raw logs, file listings and repeated context summaries as expensive. Keep final prose near 200 tokens for ordinary closure unless an unresolved risk needs more; the host's output limit, not a prose preference, bounds a required artifact. Intermediate updates are short: say what is being gathered and what is being learned, and say what will be edited before you edit it.
+- **Final report.** Start with what changed or what was found, name the changed files by path, in the link form the host renders, include the validation commands and results, state skipped gates and why, and do not claim completion when tests or gates were not run.
+"""

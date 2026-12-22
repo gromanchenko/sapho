@@ -1,0 +1,23 @@
+id = "SPH-DOC-004"
+title = "Diagram readability: vertical flow, fits two thirds of the width"
+layer = "module:doc-standards"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 36
+since = "1.0.0"
+supersedes = []
+short = "Operator-facing diagrams: vertical flow (`TB`) unless horizontal is clearly better, within about two thirds of the screen width, multi-line labels; stack or split a wide diagram, and favor readability over compactness."
+text = """
+Operator-facing diagrams are optimized for fast human readability on a typical desktop screen.
+
+- Prefer vertical flow (`TB`) to horizontal flow (`LR`) for Mermaid flowcharts, unless the horizontal version is demonstrably clearer.
+- Fit a diagram within roughly the center two thirds of the screen width at normal documentation zoom, without shrinking nodes into tiny pills or unreadable labels.
+- If a diagram becomes too wide, stack phases or subgraphs vertically, shorten edge crossings, or split the content into several diagrams.
+- Prefer multi-line node labels to long single-line labels where they improve card size and readability.
+- Runbooks, guides and RFCs favor readability over compactness: do not compress a diagram only to keep it in one row.
+"""

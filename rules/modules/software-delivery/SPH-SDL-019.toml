@@ -1,0 +1,17 @@
+id = "SPH-SDL-019"
+title = "Read before changing code"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 70
+since = "1.0.0"
+supersedes = []
+short = "Before changing code, read the requirements, architecture, known issues and the documentation of the modules involved: what the scope needs, not the whole history."
+text = """
+Before you change code, read the requirements, the architecture documentation, the known issues, and the documentation of the modules you will touch. Read what the current scope needs; do not ingest the whole history.
+"""

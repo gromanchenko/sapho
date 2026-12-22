@@ -1,0 +1,17 @@
+id = "SPH-TUL-003"
+title = "Do not re-read what is in context; batch reads; one comprehensive edit"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 50
+since = "1.0.0"
+supersedes = []
+short = "Do not re-read what is in context unless it may have changed. Batch independent reads and operations, in parallel where possible. One comprehensive edit per file."
+text = """
+Do not re-read files, folders or references that are already in your context, unless they may have changed since you read them. Batch independent reads and other file operations into single calls where the tools allow it, and run independent tool calls in parallel. Prefer one comprehensive edit per file to a series of incremental changes.
+"""

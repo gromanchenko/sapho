@@ -1,0 +1,21 @@
+id = "SPH-GIT-002"
+title = "Done means committed and the required gates passed"
+layer = "module:git-discipline"
+security = false
+required = false
+requires = ["vcs"]
+depends_on = []
+topics = ["completion", "version-control"]
+refines = ["SPH-CORE-006"]
+params = []
+priority = 73
+since = "1.0.0"
+supersedes = []
+short = "Done means committed and the required gates passed. Confirm the commit and the gate output before reporting or closing a ticket; until then say \"implemented, pending commit/gate\", never \"fixed\", \"landed\" or \"verified\"."
+text = """
+A change is done only when it is committed and its required gates pass. It is not done when the code is written, when a document says "fixed", or when a plan says the checks will pass.
+
+Before you report completion or set a ticket to done, confirm the artifact: the scoped commit and the passing gate output. Until both exist, say "implemented, pending commit/gate". Do not use the completed past tense ("fixed", "landed", "verified", "committed") in reports, logs or tracker comments for work that is not yet committed and gated.
+
+Work that is described as done but not committed is invisible to other sessions and to the history, and reads as finished when it is not.
+"""

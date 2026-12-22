@@ -1,0 +1,241 @@
+# sapho kit manifest. The renderer and the validator read this file first.
+# Add a topic here in the same change as the first rule that uses it.
+schema = 1
+
+[kit]
+name = "sapho"
+version = "1.0.8"
+# The rule rendered first in every packet, in every band. It must be a core rule that is security and required.
+authority_rule = "SPH-CORE-013"
+# The line a model is asked to reply with to show the packet was read. {version} and {profile} are filled in.
+acknowledgement = "sapho {version} loaded: {profile}"
+id_pattern = '^SPH-[A-Z]{2,4}-([0-9]{3}|[A-Z0-9]+)$'
+# Longest allowed short form, in estimated tokens.
+short_max_tokens = 60
+
+[capabilities]
+# text: chat only. files: read and write files. vcs: version control. tools: run commands or tools. network: network access.
+names = ["text", "files", "vcs", "tools", "network"]
+
+[topics]
+names = [
+  "adapters",
+  "authority",
+  "brevity",
+  "commands",
+  "completion",
+  "delegation",
+  "documentation",
+  "engineering-patterns",
+  "lessons",
+  "security-defaults",
+  "testing",
+  "tools",
+  "tracking",
+  "verification",
+  "version-control",
+]
+
+[bands]
+# Share of a band's floor that the rendered packet may use.
+fraction = 0.33
+
+[bands.floors]
+tiny = 4096
+small = 8192
+standard = 32768
+large = 131072
+
+[modules.software-delivery]
+title = "Software delivery"
+requires = ["files", "tools"]
+description = "Working agreements for changing code, configuration and documentation."
+
+[modules.testing]
+title = "Testing"
+requires = ["tools"]
+description = "What tests must do and when a release may go out."
+
+[modules.python]
+title = "Python"
+requires = ["files"]
+description = "Python style and project layout."
+
+[modules.git-discipline]
+title = "Git discipline"
+requires = ["vcs"]
+description = "Commits, completion and the limits on destructive commands."
+
+[modules.tool-use]
+title = "Tool use"
+requires = ["tools", "network"]
+description = "How to use tools, search and shells economically and safely."
+
+[modules.services]
+title = "Services"
+requires = ["files"]
+description = "Defaults for the services a project builds: transport, logging, trust and failure behaviour."
+
+[modules.doc-standards]
+title = "Document standards"
+requires = ["files"]
+description = "Frontmatter, timestamps, signatures and decision records."
+
+[modules.lessons]
+title = "Lessons"
+requires = ["files"]
+description = "Tracing a request to its controlling source, looking up lessons and recording new ones."
+
+[modules.tracker]
+title = "Tracker"
+requires = ["text", "tools"]
+description = "Working with a ticket tracker: references, closure, decomposition."
+
+[modules.multi-agent]
+title = "Multi-agent work"
+requires = ["text", "tools"]
+description = "Delegation, independent review and one owner per unit of work."
+
+[modules.protected-paths]
+title = "Protected paths"
+requires = ["vcs"]
+description = "Registries of policy-critical paths and governed bypasses."
+
+[modules.engineering-patterns]
+title = "Engineering patterns"
+requires = ["files"]
+description = "Generic design lessons distilled from incident records."
+
+# Parameters turn project-coupled rules into generic ones. `values` run from strictest to loosest.
+[params.acknowledgement_mode]
+values = ["ack-only", "ack-and-answer"]
+default = "ack-and-answer"
+description = "First reply acknowledgement behavior: acknowledge only, or acknowledge and answer the user's request."
+
+[params.target_architecture]
+default = "none"
+description = "Default CPU architecture for new artifacts."
+
+[params.forbidden_languages]
+default = "none"
+description = "Languages or tools the project forbids."
+
+[params.environment_shorthand]
+default = "none"
+description = "Canonical short names for deployment environments."
+
+[params.test_command]
+default = "the project's documented test command"
+description = "The standard command that runs the test suite."
+
+[params.offline_posture]
+security_impact = true
+values = ["strict", "strict-with-exceptions", "unrestricted"]
+default = "strict"
+description = "How far a project may reach beyond local and LAN endpoints."
+
+[params.realtime_transport]
+default = "not restricted"
+description = "The transport mandated for real-time or bidirectional communication."
+
+[params.protected_path_registry]
+default = "none"
+# Substituted into a security rule: `none`, or code-quoted file paths joined by ", " or "and", on one line.
+pattern = '(?:none|`[A-Za-z0-9_./*-]+`(?:(?:, |,? and )`[A-Za-z0-9_./*-]+`)*)'
+description = "Where the machine-readable registries of protected paths and bypass variables live."
+
+[params.basic_documents]
+default = "none"
+description = "Which documents must carry a visible UTC update timestamp."
+
+[params.progress_file]
+default = "none"
+description = "Where working progress is saved for continuity across sessions."
+
+[params.done_gates]
+default = "commit plus passing tests"
+description = "What must be true before work is called done."
+
+[params.lessons_dir]
+default = "none"
+description = "Where lessons-learned records are kept."
+
+[params.commit_trailer]
+default = "none"
+description = "The ticket reference format a commit subject and trailer carry."
+
+[params.lookup_budget]
+default = "10 index hits, 3 full documents, 1 neighbouring record"
+description = "How much lesson material to read before a change."
+
+[params.attribution_format]
+default = "model name and version"
+description = "How a durable signature names the executing model."
+
+[params.tracker]
+default = "none"
+description = "The ticket tracker the project uses."
+
+[params.ticket_reference_format]
+default = "ID — title"
+description = "How a ticket is referred to in prose."
+
+[params.context_reserve]
+default = "10% of the context window"
+description = "Context to keep free for the work itself."
+
+[params.subagent_cap]
+default = "10"
+description = "How many subagents a task may start without asking."
+
+[params.self_implementation_threshold]
+default = "the work exceeds about one day or 500 lines; it is a security-critical building block (cryptography, TLS, authentication protocols, parsers for complex formats), which always uses a vetted library; or keeping your own code current would cost more than pinning and reviewing a dependency"
+description = "When to add a dependency instead of writing the code. Phrased as the conditions under which writing it yourself stops being preferred."
+
+[params.push_policy]
+security_impact = true
+values = ["human-only", "approved-by-user", "unrestricted"]
+default = "human-only"
+description = "Who may push to a remote repository."
+
+[params.context_file]
+default = "none"
+description = "The project file to read before anything else and keep current."
+
+# Render targets. Injectable targets obey the band budget; the full reference is an archive and does not.
+[targets.agents-md]
+filename = "AGENTS.md"
+format = "markdown"
+injectable = true
+header = "comment"
+harness = "codex"
+description = "Codex and other tools that read the AGENTS.md convention."
+
+[targets.claude-md]
+filename = "CLAUDE.md"
+format = "markdown"
+injectable = true
+header = "comment"
+harness = "claude-code"
+description = "Claude Code."
+
+[targets.system-prompt]
+filename = "system-prompt.txt"
+format = "text"
+injectable = true
+header = "text"
+description = "Plain text for API calls and local model servers."
+
+[targets.boot-prompt]
+filename = "boot-prompt.md"
+format = "markdown"
+injectable = true
+header = "comment"
+description = "One self-contained file to paste as the first message of a chat-only model."
+
+[targets.full-reference]
+filename = "full-reference.md"
+format = "markdown"
+injectable = false
+header = "comment"
+description = "Every rule in full, by ID: an archive for people, not an injectable packet."

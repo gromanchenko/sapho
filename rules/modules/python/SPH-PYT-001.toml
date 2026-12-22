@@ -1,0 +1,17 @@
+id = "SPH-PYT-001"
+title = "Type hints on all function signatures"
+layer = "module:python"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 55
+since = "1.0.0"
+supersedes = []
+short = "Use type hints on all function signatures."
+text = """
+Use type hints on all function signatures, for the parameters and the return value: `def process_items(items: list[str]) -> list[str]:`.
+"""

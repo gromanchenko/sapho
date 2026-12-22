@@ -1,0 +1,21 @@
+id = "SPH-ENG-009"
+title = "Operability and authorized gate repair"
+layer = "module:engineering-patterns"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 43
+since = "1.0.0"
+supersedes = []
+short = "Preserve the operator-interruption invariant and permit independently authorized repair, replacement or retirement through verified, bounded, replay-safe transitions; no self-authorization or bare bypass."
+text = """
+Design gates to permit authorized repair, replacement and retirement. Evaluate the proposed resulting state while preserving independent authorization over changes to the gate and its governing policy.
+
+Express the routine operator surface as an invariant. Any new synchronous human step names its policy class and proves that unrelated work continues. Review every workflow revision against a machine-visible operator-interruption budget before you admit it, because a guarantee that appears only in prose drifts.
+
+Use independent governing authority; require a human decision only when existing policy does not cover the transition. Bind typed, auditable authorization to exact inputs and support idempotent recovery after interruption. No bare bypass: prove every still-required invariant; name obsolete requirements and verify their safe retirement. Verify replacements before reliance. Mechanically bound permission to its approved candidate, release or expiry; a registered, audited recovery mechanism with an owner may remain. Choose and test safe rollback, forward recovery or restoration before transition. Every expiry has an owner and a prepared removal or renewal; block only dependants. Preserve authenticated, confidential state reads and an independently authorized outage-recovery path; never promise unconditional writes or delivery through unavailable security controls.
+"""

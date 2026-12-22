@@ -1,0 +1,20 @@
+id = "SPH-ENG-006"
+title = "Authority lifecycle"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 84
+since = "1.0.0"
+supersedes = []
+text = """
+- Every temporary authority, migration or regeneration right names an objective expiry event. Once the event occurs, rewriting identity, recutting history or silently falling back is prohibited. Before ratification, review every escape hatch for its owner, scope, observable expiry event, post-expiry invariant and recovery behavior.
+- Expose only generic, safe 401 and 403 responses and stable non-sensitive codes to callers. Store detailed, redacted denial reasons in a protected audit channel that only authorized operators can read, and never leak policy internals or the existence of a resource through ordinary error text.
+- Distribute signed revocation snapshots with a monotonic generation and an expiry. Set a maximum tolerated staleness, and stop verification when the current revocation state cannot be proved. Offline operation is never unbounded trust.
+- When one plane centralizes ticket, authorization, evidence, signing and promotion functions, model its compromise explicitly. Require least privilege, isolated key custody, tamper-evident audit, hardened administration, compromise detection, credential rotation, verified backups and authority recovery.
+- At a cutover, advance and persist an authority epoch in a fence visible to every writer, revoke the former deployment's credentials, reject stale-epoch requests, and prove that the old plane cannot resume writing before you declare the cutover complete.
+"""

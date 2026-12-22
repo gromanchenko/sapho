@@ -1,0 +1,17 @@
+id = "SPH-TRK-005"
+title = "Ticket references carry the ID and the exact title"
+layer = "module:tracker"
+security = false
+required = false
+requires = ["text"]
+depends_on = []
+topics = ["tracking"]
+refines = []
+params = ["ticket_reference_format"]
+priority = 67
+since = "1.0.0"
+supersedes = []
+short = "Every ticket reference carries the ID and the exact title together ({{ticket_reference_format}}), in every occurrence including lists. Take the title from the canonical ticket, never invent it; if unavailable, say so. Machine-readable identifiers keep their required syntax."
+text = """
+Every ticket reference in prose or a typed message includes the ticket ID and its exact title together, in this format: {{ticket_reference_format}}. This applies to every occurrence in chat, status reports, handoffs, review findings, tracker comments and documentation prose, including each ticket in a list. Resolve the title from the canonical ticket and never invent it. If the title is unavailable, write the ID with "title unavailable" and report the lookup limitation. Machine-readable fields, command arguments, paths, commit prefixes and trailers, and verbatim quotations keep the syntax they require; this rule does not change those identifiers.
+"""

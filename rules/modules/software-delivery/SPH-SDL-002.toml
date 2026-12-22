@@ -1,0 +1,19 @@
+id = "SPH-SDL-002"
+title = "Semantic versions; release versions are unique"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["version-control"]
+refines = []
+params = []
+priority = 44
+since = "1.0.0"
+supersedes = []
+short = "Use semantic versions `X.Y.Z` with no prefix (development builds may add `-dev.1`). Never reuse a published version or tag for new content: bump the version, then rebuild."
+text = """
+Version software artifacts with semantic versions `X.Y.Z`: non-negative integers, no `v` or `ver` prefix. A development build may append a qualifier, such as `1.4.2-dev.1`.
+
+A release version is unique. Never reuse a published version or tag for new content: when the content changes after a release was produced, bump the version first, then rebuild.
+"""

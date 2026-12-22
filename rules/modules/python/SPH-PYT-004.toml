@@ -1,0 +1,17 @@
+id = "SPH-PYT-004"
+title = "PEP 8, minimal imports, runnable code"
+layer = "module:python"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 47
+since = "1.0.0"
+supersedes = []
+short = "Follow PEP 8; minimal imports, none unused; compact whitespace; code that is syntactically correct and runnable."
+text = """
+Follow PEP 8. Keep imports minimal, with none unused, and keep whitespace compact. Make code syntactically correct and runnable, with all its imports included.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-TRK-006"
+title = "A blocker stops only its dependants"
+layer = "module:tracker"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tracking"]
+refines = []
+params = ["tracker"]
+priority = 51
+since = "1.0.0"
+supersedes = []
+short = "Where work is tracked in tickets ({{tracker}}), a blocker stops only its dependants: record the exact blocked command, owner and release condition, and continue unrelated authorized work. Reserve only what actually conflicts."
+text = """
+Where the project tracks work in tickets (tracker: {{tracker}}), a blocker stops only its dependants. Record the exact blocked command, its owner and its release condition, and continue unrelated authorized work. Reserve only the resources that actually conflict, and release reservations that went unused. A blocked promotion does not block independent source work.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-TRK-002"
+title = "Close a ticket in the same checkpoint when its definition of done is complete"
+layer = "module:tracker"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tracking"]
+refines = []
+params = ["tracker"]
+priority = 65
+since = "1.0.0"
+supersedes = []
+short = "Where work is tracked in tickets ({{tracker}}), close a ticket in the same checkpoint once its definition of done is implemented, verified and committed, with the evidence. Never close with a gate missing, failed or assumed; never leave committed work open."
+text = """
+Where the project tracks work in tickets (tracker: {{tracker}}), when all work required by a ticket's definition of done is implemented, verified and committed, close the ticket in the same checkpoint, with a concise completion comment that carries the verification and commit evidence. Do not close a ticket when required parity, delivery, sanity or focused verification gates are missing, failed or only assumed. Do not leave completed, committed work open: that is tracker drift. Closing on time keeps listings and release gating aligned with the repository, prevents duplicate work on finished tickets, and makes the closure evidence auditable without reconstructing intent from chat history.
+"""

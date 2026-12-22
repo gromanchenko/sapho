@@ -1,0 +1,17 @@
+id = "SPH-PYT-002"
+title = "dataclasses, pathlib, f-strings, specific exceptions"
+layer = "module:python"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 48
+since = "1.0.0"
+supersedes = []
+short = "Python: dataclasses (or the project's validation library), `pathlib` over `os.path`, f-strings, specific exceptions rather than a bare `except`."
+text = """
+Prefer `dataclasses`, or the project's existing validation library, for data structures. Use `pathlib` rather than `os.path`, f-strings for string formatting, and specific exceptions rather than a bare `except`.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-SDL-009"
+title = "Configuration from the command line"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 39
+since = "1.0.0"
+supersedes = []
+short = "Where it fits, core configuration values are also settable from command-line arguments."
+text = """
+Where it fits, make the core configuration values settable from command-line arguments as well as from the configuration file.
+"""

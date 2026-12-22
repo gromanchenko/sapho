@@ -1,0 +1,18 @@
+id = "SPH-ENG-010"
+title = "A dependent feature stays inactive until its substrate is operational"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 82
+since = "1.0.0"
+supersedes = []
+text = """
+The existence of canonical record shapes or internal storage does not make a substrate operational. Before a dependent feature activates, enumerate and verify the minimum public write, validation, projection, authorization and enforcement paths it needs. If any required path is absent, keep the dependent feature fail-closed and inactive. Revise the plan when a substrate obligation that is separately owned or separately releasable falls outside the unit of work that carries the feature.
+
+Never bridge the gap with a temporary parallel authority, an unenforced record, or a default that silently treats missing proof as satisfaction. Name the complete minimal operational kernel, and keep the dependent feature off until that kernel passes end-to-end planted negatives. If the kernel cannot ship as one release outcome, split the work, and record the resulting delay of the dependent feature as an explicit decision.
+"""

@@ -1,0 +1,17 @@
+id = "SPH-SDL-006"
+title = "Configuration in TOML"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 40
+since = "1.0.0"
+supersedes = []
+short = "Configuration files are TOML, one section per component."
+text = """
+Write configuration files in TOML, with one section for each component.
+"""

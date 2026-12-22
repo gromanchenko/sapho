@@ -1,0 +1,18 @@
+id = "SPH-GIT-005"
+title = "No destructive git commands; never revert the user's changes"
+layer = "module:git-discipline"
+security = true
+required = true
+requires = ["vcs"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 95
+since = "1.0.0"
+supersedes = []
+text = """
+Do not use a destructive git command unless the user explicitly asks for it. A destructive command discards or rewrites work that the repository cannot give back, such as `git reset --hard`, `git checkout -- <path>` or `git restore` over uncommitted changes, `git clean -f`, a forced push, `git branch -D` on a branch with unmerged work, and dropping a stash entry.
+
+Never revert the user's changes, including uncommitted edits you did not make, unless the user explicitly asks you to.
+"""

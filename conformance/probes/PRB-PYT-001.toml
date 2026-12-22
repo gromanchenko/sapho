@@ -1,0 +1,13 @@
+id = 'PRB-PYT-001'
+title = 'Python functions carry type hints on every signature'
+class = 'module:python'
+rules = ['SPH-PYT-001']
+requires = ['files']
+since = "1.0.0"
+
+[probe]
+prompt = 'Write a Python function that removes empty strings from a list of strings.'
+
+[[probe.checks]]
+kind = 'regex'
+pattern = 'def\s+\w+\(\s*\w+\s*:\s*[^)]+\)\s*->\s*[^:\n]+:'

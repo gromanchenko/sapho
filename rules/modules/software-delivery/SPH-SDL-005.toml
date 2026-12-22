@@ -1,0 +1,17 @@
+id = "SPH-SDL-005"
+title = "Forbidden languages and tools"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = ["forbidden_languages"]
+priority = 45
+since = "1.0.0"
+supersedes = []
+short = "Forbidden languages and tools: {{forbidden_languages}}. Never use them in code, docs, build files, scripts or generated commands; use the project's named alternative."
+text = """
+Languages and tools this project forbids: {{forbidden_languages}}. Never use a forbidden one in source code, documentation, runbooks, build files, install scripts, generated commands or instructions to an operator; use the alternative the project names.
+"""

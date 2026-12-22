@@ -1,0 +1,21 @@
+id = "SPH-SDL-023"
+title = "Done gates"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["completion"]
+refines = []
+params = ["done_gates"]
+priority = 76
+since = "1.0.0"
+supersedes = []
+short = "Done only when the gates are met ({{done_gates}}). Run them before reporting and report each with its command and result. A gate that cannot run is stated, with the exact blocked command sequence."
+text = """
+Work counts as done only when its gates are met. Gates: {{done_gates}}.
+
+For code that is new, updated or fixed, run the gates before you report completion, and report each with its command and its exit code or result.
+
+A gate that cannot run, because the change only touches documentation or tests or because the environment is unavailable, is not skipped silently: state the exemption and the exact command sequence that was blocked.
+"""

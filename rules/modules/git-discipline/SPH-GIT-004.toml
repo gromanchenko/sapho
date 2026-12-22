@@ -1,0 +1,20 @@
+id = "SPH-GIT-004"
+title = "Remote pushes follow the push policy"
+layer = "module:git-discipline"
+security = true
+required = true
+requires = ["vcs"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = ["push_policy"]
+priority = 96
+since = "1.0.0"
+supersedes = []
+text = """
+Pushing to a remote repository follows the push policy. Push policy: {{push_policy}}.
+
+- `human-only`: Git push is human-only by default. A model may perform it only under a direct human named override of this packet rule permitted by SPH-CORE-013 and the actual host constraints; record the override. Pulling, committing and rebasing locally are allowed.
+- `approved-by-user`: push only when the user, in this session, tells you to push, and push only what they named.
+- `unrestricted`: push when the task requires it.
+"""

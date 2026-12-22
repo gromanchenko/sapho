@@ -1,0 +1,17 @@
+id = "SPH-SDL-018"
+title = "Record documentation and code discrepancies"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = []
+priority = 52
+since = "1.0.0"
+supersedes = []
+short = "When documentation and code disagree, record the discrepancy; never leave a silent inconsistency."
+text = """
+When documentation and code disagree, record the discrepancy explicitly. Never leave a silent inconsistency.
+"""

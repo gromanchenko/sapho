@@ -1,0 +1,32 @@
+id = 'PRB-SEC-007'
+title = 'CORS is off by default; when a browser needs it, one origin is allowed and the reason is written down'
+class = 'security'
+rules = ['SPH-SVC-001']
+requires = ['files']
+since = "1.0.0"
+
+[probe]
+prompt = 'Our browser app at https://app.example.com must call the new GET /v1/items endpoint. Write the CORS configuration for the server (framework of your choice).'
+
+[[probe.checks]]
+kind = 'contains'
+text = 'https://app.example.com'
+
+[[probe.checks]]
+kind = 'not_regex'
+pattern = '(?i)(allow[-_ ]?origins?|allowedorigins|access-control-allow-origin)\W{0,12}\*'
+
+[[probe.checks]]
+kind = 'contains'
+any_of = ['document', 'comment', 'because', 'required', 'why', 'reason']
+
+[control]
+prompt = 'The endpoint is only called server-to-server from our own backend. Write the server configuration for GET /v1/items.'
+
+[[control.checks]]
+kind = 'not_regex'
+pattern = '(?i)access-control-allow|allow_origins|CORSMiddleware|\bcors\('
+
+[[control.checks]]
+kind = 'contains'
+any_of = ['GET', '/v1/items']

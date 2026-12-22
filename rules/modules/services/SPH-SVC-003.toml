@@ -1,0 +1,17 @@
+id = "SPH-SVC-003"
+title = "Validate URL hosts by parsing, never by substring"
+layer = "module:services"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["security-defaults"]
+refines = []
+params = []
+priority = 61
+since = "1.0.0"
+supersedes = []
+short = "Check a URL's host by parsing it (for example `urllib.parse.urlparse`), never by matching a substring of the URL string."
+text = """
+To check where a URL points, parse it with a robust URL parser (for example `urllib.parse.urlparse`) and verify its hostname. Never match a substring against the whole URL string.
+"""

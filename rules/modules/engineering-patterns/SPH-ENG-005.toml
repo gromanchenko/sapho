@@ -1,0 +1,19 @@
+id = "SPH-ENG-005"
+title = "Independent verification"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 85
+since = "1.0.0"
+supersedes = []
+text = """
+- The principal that benefits from a security exception must not issue it. Bind the scope, reason, evidence, expiry and follow-up to a typed decision from an independently authorized principal; an invalid decision gets normal enforcement.
+- Run candidate-controlled code in a sandbox that holds no authority, using pinned tool digests. It returns only typed artifact outputs; the fenced finalizer validates them independently, and never exposes lease, signing or target-mutation credentials to the sandbox.
+- Isolate producer and verifier execution and their access to each other's observations. Each party commits its typed result before disclosure. Persist independent execution attestations, and reject matching output that cannot be shown to originate from independent observation.
+- Do not encode the independence of a daemon with human-session labels. Define and attest the required workload identity, credential root, scheduling pool, execution environment, failure domain and observation-access separation, and reject a job when a mandatory dimension cannot be proved.
+"""

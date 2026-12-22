@@ -1,0 +1,17 @@
+id = "SPH-SDL-008"
+title = "Settings persist"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 40
+since = "1.0.0"
+supersedes = []
+short = "Settings changed in a user interface persist to the configuration file and are restored on restart."
+text = """
+A setting changed in a user interface must persist to the configuration file, and the persisted settings must be restored on restart.
+"""

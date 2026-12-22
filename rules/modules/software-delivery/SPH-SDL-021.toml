@@ -1,0 +1,17 @@
+id = "SPH-SDL-021"
+title = "Save progress for continuity"
+layer = "module:software-delivery"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = ["progress_file"]
+priority = 56
+since = "1.0.0"
+supersedes = []
+short = "On complex work, save progress regularly (done, next, decisions, helpful context) so another session can continue. Progress file: {{progress_file}}."
+text = """
+On complex work, save progress regularly so that the same session, another session or another model can continue: what is done, what comes next, the decisions taken, and any context that would help. Update the architecture documents when a pattern changes. Progress file: {{progress_file}}.
+"""

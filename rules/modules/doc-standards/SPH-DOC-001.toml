@@ -1,0 +1,19 @@
+id = "SPH-DOC-001"
+title = "Every edit to a basic document updates a visible UTC timestamp"
+layer = "module:doc-standards"
+security = false
+required = false
+requires = ["files"]
+depends_on = []
+topics = ["documentation"]
+refines = []
+params = ["basic_documents"]
+priority = 42
+since = "1.0.0"
+supersedes = []
+short = "Where basic documents are defined ({{basic_documents}}), every edit to one updates a visible UTC timestamp to the second, such as `Last updated (UTC): 2026-03-05T18:24:50Z`."
+text = """
+Where the project defines basic documents (basic documents: {{basic_documents}}), every edit to one updates a visible UTC timestamp with 1-second precision. Use ISO-8601 UTC with a `Z` suffix, such as `2026-03-05T18:24:50Z`, clearly associated with the change: typically a `Last updated (UTC): ...` line near the top of the document.
+
+The rule applies from the moment it is introduced; no retroactive backfill is required.
+"""

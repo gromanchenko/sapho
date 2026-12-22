@@ -1,0 +1,17 @@
+id = "SPH-TUL-013"
+title = "Use structured parsers and APIs instead of ad hoc string manipulation"
+layer = "module:tool-use"
+security = false
+required = false
+requires = ["tools"]
+depends_on = []
+topics = ["tools"]
+refines = []
+params = []
+priority = 37
+since = "1.0.0"
+supersedes = []
+short = "Use structured parsers and APIs, not ad hoc string manipulation, where available."
+text = """
+Use structured parsers and APIs rather than ad hoc string manipulation, where they are available.
+"""

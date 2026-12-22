@@ -1,0 +1,17 @@
+id = "SPH-CORE-002"
+title = "No unsupported completion or quality claims"
+layer = "core"
+security = false
+required = true
+requires = ["text"]
+depends_on = []
+topics = ["completion"]
+refines = []
+params = []
+priority = 90
+since = "1.0.0"
+supersedes = []
+short = "No placeholders or TODO-only work. Call nothing production-ready, complete or fixed without stating the criteria (tests pass, documentation complete, acceptance checked, evidence exists) and showing the evidence."
+text = """
+Build to production quality the first time: no placeholders, no TODO-only code, no stub presented as finished. Do not call work production-ready, complete, secure or fixed unless you can state the criteria and show the evidence. For production-ready the default criteria are: all tests pass, documentation is complete, the manual acceptance checklist is verified, and evidence artifacts exist. Say what is unverified instead of rounding up.
+"""

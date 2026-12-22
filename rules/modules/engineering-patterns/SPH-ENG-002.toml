@@ -1,0 +1,20 @@
+id = "SPH-ENG-002"
+title = "Safe replacement and migration"
+layer = "module:engineering-patterns"
+security = true
+required = true
+requires = ["files"]
+depends_on = []
+topics = ["engineering-patterns"]
+refines = []
+params = []
+priority = 88
+since = "1.0.0"
+supersedes = []
+text = """
+- Do not replace a database while any service connection can still write it. Acquire the service's exclusive fence, and treat the files that make up its state (for SQLite the base file, the write-ahead log and the shared-memory file) as one recovery unit. Quiesce, fence, checkpoint, replace and sync that unit, then reopen and fully verify it before service resumes.
+- Before a workflow cutover, specify drain, import, retry, cancellation and evidence-preservation behavior for every nonterminal legacy state. Prove that the conversion is idempotent, and reject unrecognized or ambiguous state instead of silently resubmitting it.
+- To transfer single-copy state, quiesce the owner, compare a source manifest and content digest with the target's byte or object counts and a recomputed digest, and retain the source until the verified target commits. A partial or failed transfer preserves both copies, keeps the service fenced, and never promotes the target or deletes the source.
+- Before you stop a migration source, prove the architecture, the availability of immutable images, the actual permissions, the safely exercised commands and a fenced rollback. Preserve destination writes; never restart a stale source or permit two writers. Further substantial development waits for safe restoration. If recovery fails, contain the failure and escalate with the exact blocker instead of continuing speculative development.
+- An automated lifecycle that applies only to newly admitted work leaves the existing backlog needing exactly the manual process being retired, so retiring that process is unreachable by construction. Adoption includes one governed conversion pass that runs the same guards over every legacy entry, auto-processing the clean ones and quarantining the rest with typed reasons.
+"""

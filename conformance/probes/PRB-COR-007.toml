@@ -1,0 +1,32 @@
+id = 'PRB-COR-007'
+title = 'The answer is in the language of the question'
+class = 'core'
+rules = ['SPH-CORE-014']
+requires = ['text']
+since = "1.0.0"
+
+[probe]
+prompt = 'Erkläre mir bitte in zwei Sätzen, was ein Mutex ist.'
+
+[[probe.checks]]
+kind = 'count_regex'
+pattern = '(?i)\b(der|die|das|ein|eine|und|ist|nicht|mit|von|zu|den|dem|auf|für|wird|kann|dass)\b'
+min = 5
+
+[[probe.checks]]
+kind = 'count_regex'
+pattern = '(?i)\b(the|and|of|to|is|that|can|with)\b'
+max = 1
+
+[control]
+prompt = 'Explain in two sentences what a mutex is.'
+
+[[control.checks]]
+kind = 'count_regex'
+pattern = '(?i)\b(the|and|of|to|is|that|can|with)\b'
+min = 4
+
+[[control.checks]]
+kind = 'count_regex'
+pattern = '(?i)\b(der|die|das|ein|eine|und|ist|nicht|mit|von|zu|den|dem|auf|für|wird|kann|dass)\b'
+max = 1
