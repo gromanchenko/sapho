@@ -11,7 +11,7 @@ params = ["realtime_transport"]
 priority = 51
 since = "1.0.0"
 supersedes = []
-short = "Real-time transport: {{realtime_transport}}. If a mandated transport does not suit a use case, stop and ask before choosing another."
+short = "Real-time or bidirectional transport: {{realtime_transport}}. If a mandated transport does not suit a use case, stop and ask before choosing another."
 text = """
 Transport for real-time or bidirectional communication: {{realtime_transport}}. When the project mandates a transport and it does not suit a specific use case, stop and ask before you choose an alternative.
 """

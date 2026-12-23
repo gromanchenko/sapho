@@ -11,7 +11,7 @@ params = []
 priority = 56
 since = "1.0.0"
 supersedes = []
-short = "Run every CLI command with pagers disabled: set `GIT_PAGER=cat`, `PAGER=cat` and `AWS_PAGER=\"\"`, use `--no-pager` or `--no-cli-pager`, or append `| cat`."
+short = "Disable CLI pagers: set `GIT_PAGER=cat`, `PAGER=cat` and `AWS_PAGER=\"\"`, use `git --no-pager` (or `git … | cat`) and `aws --no-cli-pager`, and append `| cat` where output may still page."
 text = """
 Run every CLI command with pagers disabled. Many tools (such as git, aws, less and man) page their output interactively, which blocks automation until someone presses `q` and makes terminal sessions hang.
 

@@ -11,7 +11,7 @@ params = []
 priority = 60
 since = "1.0.0"
 supersedes = []
-short = "Fix and retry at most five times per failure class (complex fix, then simple, then minimal), then report the minimal assertion and the path."
+short = "Fix and retry at most five times per failure class (complex fix, then simple, then minimal), then report the minimal assertion and the path. Track failure patterns and apply the most successful fixes first."
 text = """
 Fix a failure and retry, with at most five attempts for the same failure class. Follow the fallback chain: a complex fix, then a simple one, then a minimal one, then report to the user. Track the patterns you see and apply the highest-success fixes first. After the last attempt, stop and report the minimal assertion or exception and the file path.
 """

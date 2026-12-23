@@ -1,6 +1,23 @@
+---
+id: GUIDE-SAPHO-HARNESS-RUNNER
+ticket: null
+category: guide
+status: active
+created: '2026-10-05'
+updated: '2026-12-22'
+author: The sapho Authors
+summary: Set up isolated Codex CLI conformance trials and interpret the resulting captures and reports.
+keywords:
+  sapho: 9
+  codex-cli: 8
+  conformance: 7
+  harness-runner: 6
+  trial-configuration: 5
+---
+
 # The harness runner: a trial through Codex CLI
 
-Last updated (UTC): 2026-12-14T09:44:29Z
+Last updated (UTC): 2026-12-22T18:59:48Z
 
 This guide is for whoever runs a conformance trial through an agent harness and reads its result. The model never sees it. The runner is mode 3 of the conformance check (`sapho conformance run codex`); the first three modes talk to a model and nothing else, and this one starts a program that can run commands, so it is guarded more closely and it records more.
 

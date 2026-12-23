@@ -11,7 +11,7 @@ params = ["lessons_dir"]
 priority = 47
 since = "1.0.0"
 supersedes = []
-short = "Where lessons are kept ({{lessons_dir}}), write a Lessons Learned document after each implementation, critique or bug-fix cycle that went wrong: one-sentence theses covering what was done, what went wrong, the correct pattern and runnable evidence of prevention."
+short = "Where lessons are kept ({{lessons_dir}}), write a Lessons Learned document after each implementation, critique or bug-fix cycle, governance closure that needed retroactive contract or test alignment, or delivery gate or sanity check that needed a code or configuration change: one-sentence theses covering what was done, what went wrong, the correct pattern and runnable evidence of prevention."
 text = """
 Where the project keeps lessons (lessons directory: {{lessons_dir}}), after any implementation, critique or bug-fixing cycle produce an LLM-optimized Lessons Learned document and save it in that directory with full frontmatter. It is the canonical artifact for preventing recurrence of discovered issues.
 

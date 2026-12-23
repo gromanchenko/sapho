@@ -1,7 +1,7 @@
 schema = 1
-version = "1.0.8"
-source_commit = "d65d08fcb96e8427531d0ccdc9308b25eec73169"
-source_tree = "162d742f757cc70192bb3cb277c074e1147070da"
-payload_manifest_sha256 = "519b378fce20a325575f86561329c44518de80aad1fc98975458e4d7b7358160"
-export_digest = "81b17808baff7bea535187495134ffafcffb44ef6499c8039798b0d676d21ce8"
+version = "1.0.10"
+source_commit = "d2da08c86cbdc46212a052811d3afa75d44c8808"
+source_tree = "b489e3e727abc43b2a185f90081b7cf3fe5a4b75"
+payload_manifest_sha256 = "a7ae4b65311c37c21508553cb1cf16d3856b8466bfd3db02fadc859566cc2fef"
+export_digest = "f13846de128428e206c63ddadfdb47db44bea319fc4ae1888232b827bed6824f"
 export_digest_scheme = "sha256-canonical-payload-records-v1"

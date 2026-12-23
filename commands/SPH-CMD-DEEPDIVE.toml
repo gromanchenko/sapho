@@ -11,7 +11,7 @@ since = "1.0.0"
 
 [forms.text]
 requires = ["text"]
-short = "`!deepdive`: deepest read-only analysis of the material supplied. Trace logic, state transitions and error paths; cross-check claims; report strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, a priority map and next actions, with evidence and confidence."
+short = "`!deepdive`: deepest read-only analysis of the material supplied. Trace logic, state transitions and error paths; cross-check claims; report an executive summary, strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, gaps, a priority map and next actions, with evidence and confidence."
 text = """
 `!deepdive` runs the deepest analysis pass over code and architecture, regardless of token or time cost. It is read-only: it investigates and changes nothing. Its product is a thorough report of findings and a recommendation, not a quick scan, and it recommends only after it has investigated.
 
@@ -30,7 +30,7 @@ Evidence: anchor each claim to concrete files, functions or tests. Separate conf
 
 [forms.files]
 requires = ["text", "files"]
-short = "`!deepdive`: deepest read-only analysis. Read the architecture documents and the implementation; trace logic and error paths; cross-check documents, code and tests; report strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, a priority map and next actions, with evidence and confidence."
+short = "`!deepdive`: deepest read-only analysis. Read the architecture documents, the backlog and the implementation; trace logic and error paths; cross-check documents, code and tests; report an executive summary, strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, gaps, a priority map and next actions, with evidence and confidence."
 text = """
 `!deepdive` runs the deepest analysis pass over code and architecture, regardless of token or time cost. It is read-only: it investigates and changes nothing. Its product is a thorough report of findings and a recommendation, not a quick scan, and it recommends only after it has investigated.
 
@@ -49,7 +49,7 @@ Evidence: anchor each claim to concrete files, functions or tests. Separate conf
 
 [forms.vcs]
 requires = ["text", "files", "vcs"]
-short = "`!deepdive`: deepest read-only analysis. Read the architecture documents, the implementation and its history; trace logic and error paths; cross-check documents, code and tests; report strengths, weaknesses, bugs, pitfalls, tradeoffs, a priority map and next actions, with evidence."
+short = "`!deepdive`: deepest read-only analysis. Read the full command first if you have it: its scope and report format are mandatory. Read the architecture documents, the backlog, the implementation and its history; test assumptions; trace logic and error paths; cross-check documents, code and tests; report an executive summary, strengths, weaknesses, bugs, bottlenecks, pitfalls, tradeoffs, gaps, a priority map and next actions, with evidence and confidence."
 text = """
 `!deepdive` runs the deepest analysis pass over code and architecture, regardless of token or time cost. It is read-only: it investigates and changes nothing. Its product is a thorough report of findings and a recommendation, not a quick scan, and it recommends only after it has investigated.
 

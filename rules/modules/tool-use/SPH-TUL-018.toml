@@ -11,7 +11,7 @@ params = []
 priority = 68
 since = "1.0.0"
 supersedes = []
-short = "Before repeating an approach that already failed against the same rejection, list the conditions it depends on and check what has changed. If nothing has, do not retry: name the missing capability and escalate."
+short = "Before repeating an approach that already failed against the same rejection, list the conditions it depends on and check what material fact has changed. If nothing has, do not retry: name the missing capability and escalate. A reviewer asks what changed before approving another try."
 text = """
 Before you repeat an approach that a prior attempt already tried against the same rejection (a new claim, a new ticket, a new session, a workaround):
 

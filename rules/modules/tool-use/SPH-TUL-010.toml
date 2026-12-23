@@ -11,7 +11,7 @@ params = []
 priority = 38
 since = "1.0.0"
 supersedes = []
-short = "Cross-reference multiple sources when researching an error."
+short = "Cross-reference multiple sources when researching an error before acting on it."
 text = """
 When you research an error, cross-reference more than one source before you act on an explanation.
 """

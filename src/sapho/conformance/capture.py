@@ -629,12 +629,15 @@ def _verify_transcript_process(path: Path, capture: Capture, stdout_size: int) -
 
 
 def listed(directory: Path, *patterns: str) -> list[Path]:
-    """Members matching a pattern, sorted. `Path.glob` reads a directory it cannot list as empty; this refuses."""
+    """Members matching a pattern, sorted. `Path.glob` reads a directory it cannot list as empty; this refuses.
+    Only a directory that is not there to open is empty: a listing that fails partway is refused."""
     try:
-        with os.scandir(directory) as entries:
+        try:
+            scan = os.scandir(directory)
+        except FileNotFoundError:
+            return []
+        with scan as entries:
             names = sorted(entry.name for entry in entries)
-    except FileNotFoundError:
-        return []
     except OSError as exc:
         raise _fail(str(directory), f"cannot be listed ({exc.strerror or type(exc).__name__})") from exc
     return [directory / name for name in names if any(fnmatchcase(name, pattern) for pattern in patterns)]

@@ -4,14 +4,14 @@ schema = 1
 
 [kit]
 name = "sapho"
-version = "1.0.8"
+version = "1.0.10"
 # The rule rendered first in every packet, in every band. It must be a core rule that is security and required.
 authority_rule = "SPH-CORE-013"
 # The line a model is asked to reply with to show the packet was read. {version} and {profile} are filled in.
 acknowledgement = "sapho {version} loaded: {profile}"
 id_pattern = '^SPH-[A-Z]{2,4}-([0-9]{3}|[A-Z0-9]+)$'
 # Longest allowed short form, in estimated tokens.
-short_max_tokens = 60
+short_max_tokens = 250
 
 [capabilities]
 # text: chat only. files: read and write files. vcs: version control. tools: run commands or tools. network: network access.

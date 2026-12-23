@@ -11,7 +11,7 @@ params = []
 priority = 47
 since = "1.0.0"
 supersedes = []
-short = "Operator-facing and environment-specific values (names, timeouts, endpoints) are configurable by file or command line, never hardcoded. Defaults must be overridable and documented."
+short = "User-facing and environment-specific values (names, timeouts, endpoints) are configurable by file or command line, never hardcoded. Defaults must be overridable and documented."
 text = """
 Any user-facing or environment-specific value, such as a bucket name, a timeout, an endpoint or a limit, must be configurable through a configuration file or a command-line argument. Do not hardcode it in a code path that operators are expected to change. Defaults are allowed when they can be overridden and are documented.
 """

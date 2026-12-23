@@ -11,15 +11,17 @@ memory_managed = false
 install_path = "CLAUDE.md"
 target = "claude-md"
 capabilities = ["text", "files", "vcs", "tools", "network"]
-priority = 40
+priority = 79
 since = "1.0.0"
 topics = ["adapters"]
 params = []
 short = "Claude Code discovery depends on version and settings: CLAUDE.md normally loads; AGENTS.md fallback considers local files too. Auto memory may be disabled or unavailable. Report conflicts in loaded instructions or memory; do not assume reload."
 text = """
-This session runs in Claude Code. Under its normal instruction-file mode, user, project and ancestor CLAUDE.md files load at session start, including .claude/CLAUDE.md and personal CLAUDE.local.md files. Nested files load when relevant files are read. Loaded files provide context rather than enforceable configuration.
+This session runs in Claude Code. Under its normal instruction-file mode, user, project and ancestor CLAUDE.md files load at session start, including .claude/CLAUDE.md and personal CLAUDE.local.md files. Nested files load when relevant files are read. Loaded files provide context rather than enforceable configuration. HTML comments in them, such as a render header, are not shown to you.
 
 On supported versions, default AGENTS.md fallback applies only when the working directory and ancestors lack CLAUDE.md, .claude/CLAUDE.md and CLAUDE.local.md. User and managed CLAUDE.md files do not suppress that fallback. The Project instructions setting can instead select both file types, CLAUDE.md only or managed-only startup instructions; direct AGENTS.md support may also be unavailable. To share instructions across supported sessions, CLAUDE.md can import AGENTS.md with @path syntax; imports expand up to four hops.
 
-Instructions normally survive compaction. An edit during a running session is not proof of reload. Auto memory may be disabled by configuration or unavailable in background or nested sessions. When a loaded instruction or memory conflicts with these rules, report the conflict rather than silently resolving it by file location.
+Instructions normally survive compaction. An edit during a running session is not proof of reload. Auto memory may be disabled by configuration or unavailable in background or nested sessions, and only the start of MEMORY.md loads (its first 200 lines or 25 KB, whichever ends first), so keep that index short. When a loaded instruction or memory conflicts with these rules, report the conflict rather than silently resolving it by file location.
+
+On supported versions, the host can run a request that a safety classifier flagged on another model than the selected one. In a durable record, name the model that did the work.
 """

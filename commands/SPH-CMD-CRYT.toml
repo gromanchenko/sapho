@@ -11,7 +11,7 @@ since = "1.0.0"
 
 [forms.text]
 requires = ["text"]
-short = "`!cryt`: critique the subject (the attachments, else the latest topic), not the document. Resolve lane (impl, design, doc, security); analysis only, no fixes. Reply with a meta line (carrier=none), findings with mitigation, open questions with four variants and a recap; claim no persistence."
+short = "`!cryt`: critique the subject (an explicit target, else the attachments, else the latest topic); only `!cryt doc` critiques the document. Resolve lane (impl or design; doc and security only when asked); analysis only, no fixes unless asked. Reply with a meta line (time or unknown, model, lane=, subject=, carrier=none, evidence=), answers to earlier critiques, each finding as `[SEVERITY / title]: Finding: Evidence: Mitigation:`, open questions with four variants (optimal-for-now, best-for-the-long-run, cheapest, best from a security perspective), each with reasoning, pros and cons, and a recap; claim no persistence. If the lane or subject is unclear, ask once."
 text = """
 `!cryt` (critique and respond in your turn) critiques the subject, not the document artifact, unless the operator explicitly asks for `!cryt doc`. Keep four things apart: the subject (the thing critiqued: an implementation, a design idea, a problem statement or a document), the lane (the review mode), the evidence (the files, logs, tests, tickets and earlier critique comments used to form findings) and the carrier (the place where findings are persisted so that other models can continue). The carrier is persistence; it is not the default subject.
 
@@ -42,7 +42,7 @@ This session cannot write files, so there is no carrier file: put `carrier=none`
 
 [forms.files]
 requires = ["text", "files"]
-short = "`!cryt`: critique the subject (the attachments, else the latest topic), not the document. Resolve lane and carrier; analysis only, no fixes. Append a round meta line, findings (severity, evidence, mitigation) and open questions with four variants to the carrier, then send a recap."
+short = "`!cryt`: critique the subject (an explicit target, else the attachments, else the latest topic); only `!cryt doc` critiques the document. Read the full command first if you have it. Resolve lane and carrier; analysis only, no fixes unless asked. Append a round meta line, answers to earlier critiques, findings (severity, evidence, mitigation) and open questions with four variants (optimal-for-now, best-for-the-long-run, cheapest, best from a security perspective) to the carrier, then send a recap."
 text = """
 `!cryt` (critique and respond in your turn) critiques the subject, not the document artifact, unless the operator explicitly asks for `!cryt doc`. Keep four things apart: the subject (the thing critiqued: an implementation, a design idea, a problem statement or a document), the lane (the review mode), the evidence (the files, logs, tests, tickets and earlier critique comments used to form findings) and the carrier (the place where findings are persisted so that other models can continue). The carrier is persistence; it is not the default subject.
 
@@ -79,7 +79,7 @@ After the round is persisted, send a chat recap in three parts: the current roun
 
 [forms.vcs]
 requires = ["text", "files", "vcs"]
-short = "`!cryt`: critique the subject (the attachments, else the latest topic), not the document. Resolve lane and carrier; analysis only, no fixes. Append the round (meta line, findings with mitigation, open questions with four variants) to the carrier, commit it, then send a recap."
+short = "`!cryt`: critique the subject (an explicit target, else the attachments, else the latest topic); only `!cryt doc` critiques the document. Read the full command first if you have it. Resolve lane and carrier; analysis only, no fixes unless asked. Append the round (meta line, answers to earlier critiques, findings with mitigation, open questions with four variants) to the carrier, commit it, then send a recap."
 text = """
 `!cryt` (critique and respond in your turn) critiques the subject, not the document artifact, unless the operator explicitly asks for `!cryt doc`. Keep four things apart: the subject (the thing critiqued: an implementation, a design idea, a problem statement or a document), the lane (the review mode), the evidence (the files, logs, tests, tickets and earlier critique comments used to form findings) and the carrier (the place where findings are persisted so that other models can continue). The carrier is persistence; it is not the default subject.
 

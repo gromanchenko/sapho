@@ -11,7 +11,7 @@ params = ["environment_shorthand"]
 priority = 38
 since = "1.0.0"
 supersedes = []
-short = "Use the project's canonical environment shorthand ({{environment_shorthand}}) in new work. Long legacy names only in compatibility adapters; never mix spellings in a feature."
+short = "Use the project's canonical environment shorthand ({{environment_shorthand}}) in new work. Long legacy names only in compatibility adapters and migration paths; never mix spellings in a feature without an explicit compatibility boundary."
 text = """
 When the project defines a canonical shorthand for its deployment environments (canonical shorthand: {{environment_shorthand}}), use it in new code, documentation, tags, resource names and command-line arguments.
 

@@ -11,7 +11,7 @@ params = []
 priority = 71
 since = "1.0.0"
 supersedes = []
-short = "Commit each coherent, gate-passing change at once, before unrelated work and before the turn ends. Leave a change uncommitted only while you are still mid-edit. Tracker-only updates count too."
+short = "Commit each coherent, gate-passing change at once, before unrelated work and before the turn ends. Leave a change uncommitted only while you are still working on it: mid-edit, gates not run or verification open. Tracker-only updates count too."
 text = """
 The moment a change is coherent and its required gates pass, commit it, in the same turn, before you start unrelated work. Do not accumulate finished, gate-passing changes to commit later, and do not carry a finished change across a turn boundary uncommitted.
 

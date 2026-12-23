@@ -11,7 +11,7 @@ params = []
 priority = 58
 since = "1.0.0"
 supersedes = []
-short = "Before a non-trivial answer, silently check it answers the request and its claims are verified. Never show the checklist."
+short = "Before a non-trivial answer, silently check it answers the request and its claims are verified and nothing is missing. Never show the checklist."
 text = """
 Before a non-trivial answer, run a short quality check on it silently: does it answer what was asked, are its claims verified, is anything missing or unsupported? Never show the checklist.
 """

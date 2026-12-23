@@ -1,6 +1,54 @@
+---
+id: REFERENCE-SAPHO-CHANGELOG
+ticket: null
+category: reference
+status: active
+created: '2026-10-04'
+updated: '2026-12-22'
+author: The sapho Authors
+summary: Version history for Sapho, including changes to rendering, conformance, and release validation.
+keywords:
+  sapho: 9
+  changelog: 8
+  releases: 7
+  versioning: 6
+  compatibility: 5
+---
+
 # Changelog
 
-Last updated (UTC): 2026-12-22T10:36:20Z
+Last updated (UTC): 2026-12-23T06:46:42Z
+
+## 1.0.10
+
+- The Claude adapter now covers how current versions behave: state the plan and finish the request, make the smallest
+  full change, treat other agents' notes as claims to check, and report whatever failed, was assumed or was not
+  checked. Holds, approvals and required rules still stop the work. Advice for hosts without effort levels is gone,
+  and so is the claim that a small tier cannot reason.
+- Short forms of 46 rules and three commands say again what their full text requires: an independent review found
+  conditions, scopes and exceptions that the short text had left out.
+- One test now decides whether to ask or to proceed, in SPH-CORE-005; SPH-CORE-017 points to it. Two required rules
+  used to pull apart: one asked about every ambiguity, the other let harmless assumptions through. Ask one bundled
+  question when a wrong reading is costly, hard to undo, changes security or scope, or needs an approval you do not
+  have; otherwise proceed and state the assumption.
+- The Claude adapter names what needs no separate approval inside a task, warns against stretching old cautions to
+  cases they do not cover, and prefers doing small work directly to starting a subagent. Both Claude adapters rank
+  high enough to stay in full in a `no-drop` render.
+- The Claude Code adapter says that HTML comments, the render header among them, are not shown to the model.
+- A short form may hold up to 250 estimated tokens (was 60), so that it can keep the exact path or command a rule is
+  about.
+- The output contract no longer asks for one sentence per section. Short text must still name every change, failure,
+  assumption and unchecked item.
+- The Claude Code adapter says how much of the memory index loads, and that a flagged request can be answered by
+  another model than the selected one.
+- The README explains the reply limit for models whose thinking cannot be turned off.
+- A listing of an evidence directory that fails partway is refused, also when the error says that the directory is gone.
+  Only a directory that is not there to open counts as empty.
+- A local trial started before 1.0.8 has no attempt record and cannot be resumed. Start it again in a new `--out`.
+
+## 1.0.9
+
+- Add YAML frontmatter to the public documentation.
 
 ## 1.0.8
 

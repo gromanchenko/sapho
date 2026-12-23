@@ -11,7 +11,7 @@ params = []
 priority = 47
 since = "1.0.0"
 supersedes = []
-short = "Use UTC in code: user-facing dates as UTC ISO strings, stored times as UTC, log timestamps in UTC with at least second precision."
+short = "Use UTC in code: user-facing dates as UTC ISO strings, stored times in UTC with a time zone or equivalent, log timestamps in UTC with at least second precision."
 text = """
 Use UTC throughout code. Convert dates shown to users to UTC ISO strings, store time columns in UTC (a timestamp with time zone or an equivalent), and give every log line a UTC timestamp with at least second precision.
 """

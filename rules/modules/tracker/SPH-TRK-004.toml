@@ -11,7 +11,7 @@ params = ["tracker"]
 priority = 49
 since = "1.0.0"
 supersedes = []
-short = "Where work is tracked in tickets ({{tracker}}), recompute a multi-ticket order from current state before dispatching and after any material change: prerequisites, unlocks, time-to-unlock, risk, gate demand. Label estimates with their observation time; record a dependency only if it is real."
+short = "Where work is tracked in tickets ({{tracker}}), recompute a multi-ticket order from current state before recommending or dispatching and after any material change: prerequisites, unlocks, time-to-unlock, risk, gate demand. Label estimates with their observation time; if one is unreliable, name the uncertainty and the cheapest check, then re-rank; record a dependency only if it is real."
 text = """
 Where the project tracks work in tickets (tracker: {{tracker}}), before you recommend or dispatch a multi-ticket chain, and again after a material state change, recalculate its order from the current tracker, integration, ownership and shared-gate state. For each proposed first step, record its real prerequisites, the downstream outcomes it unlocks, a bounded time-to-unlock estimate, its delivery risk and its serialized gate demand. Compare feasible orders by expected downstream progress per unit of elapsed time and shared-gate use, and put an enabling prerequisite ahead of its consumers when that speeds their safe completion. Keep independent work parallel, and serialize only the resource or gate that actually conflicts.
 

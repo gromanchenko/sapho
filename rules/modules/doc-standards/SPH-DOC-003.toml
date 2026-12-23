@@ -11,7 +11,7 @@ params = []
 priority = 58
 since = "1.0.0"
 supersedes = []
-short = "Once an RFC is being implemented, keep a companion implementation log; do not rewrite the RFC body. Record deviations, bugs, fixes and decision changes in the log; edit the RFC only for metadata and cross-references."
+short = "Once an RFC is being implemented, keep a companion implementation log; do not rewrite the RFC body. Record deviations, bugs, fixes, workarounds and decision changes in the log; edit the RFC only for metadata and cross-references."
 text = """
 When an RFC enters implementation, create a companion implementation log for it. After implementation starts, the RFC body is frozen history: do not rewrite it for runtime deltas. Record every deviation, bug, fix, workaround and decision change in the implementation log. Edits to the RFC itself are limited to metadata and cross-references, for example `status`, `updated` and `related`.
 """

@@ -11,7 +11,7 @@ params = ["lookup_budget", "lessons_dir"]
 priority = 60
 since = "1.0.0"
 supersedes = []
-short = "Before editing, look up lessons within the budget ({{lookup_budget}}): practices first, then the index, then only the top records. Record an applicability receipt (rule IDs, digest, applied or not-applicable, reason); add a new lesson at closeout if the cycle produced one."
+short = "Before editing, look up lessons within the budget ({{lookup_budget}}): practices first, then the index, then only the top records. Record an applicability receipt (rule IDs, digest, applied or not-applicable, reason); add a new lesson at closeout if none fitted and the cycle produced one."
 text = """
 Before you edit, look up prior lessons within a bounded budget. Lookup budget: {{lookup_budget}}. Read the distilled practices first, then the index of the raw lesson records (lessons directory: {{lessons_dir}}). Shortlist records by file name, summary, keywords and related paths, and read only the top relevant ones for source evidence. Prefer a metadata-first lexical search to embeddings or a broad corpus scan, unless the cheap path stays ambiguous.
 

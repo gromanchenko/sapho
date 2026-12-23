@@ -6,4 +6,4 @@ import sys
 if sys.version_info < (3, 11):  # noqa: UP036
     raise SystemExit("sapho requires Python 3.11 or later")
 
-__version__ = "1.0.8"
+__version__ = "1.0.10"

@@ -513,12 +513,12 @@ class BestEffortKeepsWhatFits(unittest.TestCase):
         return fitting
 
     def test_the_reported_case_keeps_the_rule_in_its_short_form(self) -> None:
-        result = render(self.kit, profile(target="system-prompt", band="standard", max_bytes=7367))
+        result = render(self.kit, profile(target="system-prompt", band="standard", max_bytes=7419))
         self.assertNotEqual(result.plan.forms["SPH-CORE-014"], "dropped")
-        self.assertLessEqual(result.plan.bytes, 7367)
+        self.assertLessEqual(result.plan.bytes, 7419)
 
     def test_no_dropped_rule_would_fit_in_its_short_form(self) -> None:
-        for max_bytes in range(7300, 9400, 89):
+        for max_bytes in range(7352, 9452, 89):
             with self.subTest(max_bytes=max_bytes):
                 self.assertEqual(self.swaps_that_fit(max_bytes), [])
 

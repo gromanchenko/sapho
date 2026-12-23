@@ -11,7 +11,7 @@ params = []
 priority = 43
 since = "1.0.0"
 supersedes = []
-short = "Preserve the operator-interruption invariant and permit independently authorized repair, replacement or retirement through verified, bounded, replay-safe transitions; no self-authorization or bare bypass."
+short = "Design gates so that authorized repair, replacement and retirement stay possible: judge the resulting state, keep authority over the gate independent of who benefits, give every expiry an owner and a prepared renewal or removal, test the recovery path first, and never add a bare bypass. Read the full rule before you design, admit or change a gate or workflow."
 text = """
 Design gates to permit authorized repair, replacement and retirement. Evaluate the proposed resulting state while preserving independent authorization over changes to the gate and its governing policy.
 

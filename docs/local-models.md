@@ -1,4 +1,23 @@
+---
+id: GUIDE-SAPHO-LOCAL-MODELS
+ticket: null
+category: guide
+status: active
+created: '2026-10-04'
+updated: '2026-12-22'
+author: The sapho Authors
+summary: Classify local and small language models and choose Sapho profiles and checks for their capabilities.
+keywords:
+  sapho: 9
+  local-models: 8
+  small-models: 7
+  profiles: 6
+  model-capabilities: 5
+---
+
 # Local and small models
+
+Last updated (UTC): 2026-12-22T18:59:48Z
 
 This guide is for whoever decides how a local or small model is used with sapho: the person who places the model in a tier, writes its profile, or runs it from an orchestrator. The model itself reads only the adapter `SPH-ADP-LOCAL`, which is short and written for it. Nothing in this guide is sent to the model.
 

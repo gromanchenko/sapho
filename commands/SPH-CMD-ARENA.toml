@@ -11,7 +11,7 @@ since = "1.0.0"
 
 [forms.text]
 requires = ["text"]
-short = "`!arena`: compare the viable options. Declare the trust boundary first, as an eligibility floor. Give pros, cons, gaps, bottlenecks, pitfalls, tradeoffs and a score for each; label phased scores with the maturity point they assume. Declare a winner: a table plus a verdict."
+short = "`!arena`: compare the viable options. Declare the trust boundary first, as an eligibility floor. Give pros, cons, gaps, bottlenecks, pitfalls, tradeoffs and a score for each from stated criteria and numeric weights; label phased scores with the maturity point they assume. Declare a winner: a table plus a verdict."
 text = """
 `!arena` compares the viable options in a structured way and declares a winner.
 
@@ -23,7 +23,7 @@ text = """
 
 [forms.files]
 requires = ["text", "files"]
-short = "`!arena`: compare the viable options, reading the files they depend on. Declare the trust boundary first. Give pros, cons, gaps, pitfalls, tradeoffs and a score for each; label phased scores with their maturity point. Declare a winner: a table plus a verdict."
+short = "`!arena`: compare the viable options, reading the files they depend on. Read the full command first if you have it. With several participants, first declare the trust and credential boundary: an option that cannot contain an outsider cannot win. Give pros, cons, gaps, pitfalls, tradeoffs and a score for each from stated criteria and numeric weights; label phased scores with their maturity point. Declare a winner: a table plus a verdict."
 text = """
 `!arena` compares the viable options in a structured way and declares a winner.
 

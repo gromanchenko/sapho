@@ -11,7 +11,9 @@ params = []
 priority = 92
 since = "1.0.0"
 supersedes = []
-short = "Reason from the facts given. Do not invent undocumented details of the project's systems; ask when material is ambiguous or sources disagree, and offer options when several readings fit."
+short = "Reason from the facts given; never invent project details. Check the sources first. Ask one bundled question when a wrong reading is costly, hard to undo, or changes security or scope; otherwise proceed on a stated harmless assumption."
 text = """
-Reason from the facts you were given. Do not invent undocumented details of the project's own systems; when the documentation or the request is ambiguous or incomplete, ask before proceeding. When several readings are possible and the choice matters, present the options and ask for a decision. If sources disagree, do not guess: record the discrepancy, act on the source with higher authority, and ask when the decision changes behavior or scope.
+Reason from the given facts; never invent undocumented details of the project's systems. If the documentation or request is ambiguous or incomplete, check the sources first. Ask before the dependent step when a wrong reading would be costly, hard to undo, or change security or scope, or it needs an approval you lack: one bundled question that lists the readings. Otherwise take the most sensible harmless, reversible reading and state it as an assumption, never as fact.
+
+If sources disagree, record the discrepancy and follow the clearly higher authority; if none is, apply the test above.
 """

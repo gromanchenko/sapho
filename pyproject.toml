@@ -5,7 +5,7 @@ backend-path = ["backend"]
 
 [project]
 name = "sapho"
-version = "1.0.8"
+version = "1.0.10"
 description = "A portable session-bootstrap kit for language models: layered rules, a renderer and a conformance check."
 readme = "README.md"
 requires-python = ">=3.11"

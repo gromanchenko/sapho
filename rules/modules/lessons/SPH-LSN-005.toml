@@ -11,7 +11,7 @@ params = []
 priority = 53
 since = "1.0.0"
 supersedes = []
-short = "Persist each verified material observation, favorable or adverse, in an existing carrier with evidence, impact, disposition (resolved, no-action, deferred or follow-up), owner and next action. Skip speculation; create no framework or ticket just to hold one."
+short = "Persist each verified material observation, favorable or adverse, in an existing canonical carrier with evidence, impact, disposition (resolved, no-action, deferred or follow-up), owner and next action. Skip speculation; create no framework or ticket just to hold one."
 text = """
 Persist every verified observation that materially affects outcome, scope, priority, ownership, dependencies, risk, evidence validity, shared-resource scheduling or future work in an existing canonical carrier, favorable and adverse observations alike. Record the supporting evidence, the impact, the disposition, the owner and the next action. The disposition is one of `resolved`, `no-action`, `deferred` or `follow-up`. Exclude incidental thoughts and unsupported speculation, and do not create a framework or a ticket solely to preserve an observation. A material fact that is not durably dispositioned becomes invisible between sessions, and reappears as avoidable uncertainty or tracker drift.
 """

@@ -11,7 +11,7 @@ params = []
 priority = 58
 since = "1.0.0"
 supersedes = []
-short = "Before creating a script, tool or module, search for an existing one. If one does about 60% or more of the job, wrap or extend it. State in one line what you found."
+short = "Before creating a script, command-line tool or infrastructure module, search for an existing one. If one does about 60% or more of the job, wrap or extend it. State in one line what you found."
 text = """
 Before you create a script, a command-line tool or an infrastructure module, search for an existing one: a targeted search for the capability across the project's scripts, infrastructure and build files. If an existing tool does about 60% or more of the job, wrap or extend it; do not reimplement it. State in one line what you found.
 """

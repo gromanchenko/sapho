@@ -11,7 +11,7 @@ params = []
 priority = 50
 since = "1.0.0"
 supersedes = []
-short = "Delegation is optional: use subagents only when the host supplies them and you may; otherwise work in one context. When delegating, scout the scope yourself, give the bulk to parallel subagents, verify their evidence before reporting it, and state what was not covered."
+short = "Delegation is optional: use subagents only when the host supplies them and you may; otherwise work in one context. Read small material yourself, and keep mandatory independent assurance independent. Before delegating read the full rule and scout the scope yourself; give the bulk to parallel subagents, verify their evidence before reporting it, and state what was not covered."
 text = """
 Delegation is optional and permission-aware, never mandatory. Use subagents or an orchestration tool only when the host actually supplies them and only within your permissions; without them, work in a single context, which is not a degraded mode. Read locally when fan-out adds coordination cost, when the host has no eligible subagents, or when the material is small enough to read directly. Delegate only when authorized, use an adequate cheaper model for bounded work, and keep any mandatory independent assurance independent.
 

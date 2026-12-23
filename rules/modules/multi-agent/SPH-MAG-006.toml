@@ -11,7 +11,7 @@ params = []
 priority = 56
 since = "1.0.0"
 supersedes = []
-short = "Each delegated task states its read and write scope, authority boundary, result shape and stop bound, plus any lease or lock rule, and restates the constraints it could violate. Analysis delegates are read-only."
+short = "Each delegated task states its read and write scope, authority boundary, result shape and stop bound, plus any lease or lock rule, and restates the constraints it could violate. Tell analysis and audit delegates they are read-only: only you or an explicit fix pass edit."
 text = """
 Every delegated task carries an explicit read and write scope, an authority boundary, the expected result shape and a retry or stop bound, plus the applicable lease or lock rule when it can touch a shared target. A delegation prompt restates the constraints the delegate could violate. Analysis and audit delegates are read-only: their prompts say so explicitly, and only the primary context, or an explicit fix pass, edits files.
 """

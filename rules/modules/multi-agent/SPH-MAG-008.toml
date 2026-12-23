@@ -11,7 +11,7 @@ params = []
 priority = 58
 since = "1.0.0"
 supersedes = []
-short = "Before a promote, list the other candidates on the same base and choose the order explicitly: a promote voids their evidence. End every dispatch that can produce a candidate with \"hold before prepare and promote until the integrator sequences it\"."
+short = "Before a promote, list the other candidates on the same base and choose the order explicitly: a promote voids their evidence, so expiring evidence goes first and every owner is told. Recheck the target's tip and the other candidates before each go; no verdict says \"then promote\" unconditionally. End every dispatch that can produce a candidate with \"hold before prepare and promote until the integrator sequences it\"."
 text = """
 Before any promote (the step that integrates a candidate change into a shared target), list the other candidates waiting on the same base: a promote re-creates every one of them, and evidence bound to their old state becomes void. Choose the order explicitly. A candidate holding fresh, expiring evidence goes first, the others hold, and you tell each owner the order.
 

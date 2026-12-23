@@ -11,7 +11,7 @@ params = []
 priority = 46
 since = "1.0.0"
 supersedes = []
-short = "Ignore state is not a publication boundary: classify paths in the manifest and test with planted leaks. Read the canonical version authority, not the last export. Before any publication command inspect source, destination and remote ancestry; give the blocker, not a guessed push."
+short = "Ignore state is not a publication boundary: classify paths in the manifest and test with planted leaks. For a release line cite the canonical version source and product identity. Before any publication command read the full rule and inspect source, destination and remote ancestry; give the blocker, not a guessed push. Publish only the validated export with its permitted history, never a private development branch."
 text = """
 - Never rely on ignore state to keep content out of a publication. Use an explicit path-class rule in the manifest authority, enforced against a frozen candidate revision with negative fixtures, because an ignore rule can change for unrelated workflow reasons. Declaring content never-public needs a manifest classification and a planted-leak test in the same change. Treat "it is ignored" as evidence of a missing publication control.
 - Determine a product's release line from its canonical version authority and identity contract. The most recent export, a sibling checkout or a publication tag proves only what was exported last. Every release-line claim cites the canonical version source and the product identity; use export tags only as distribution evidence.

@@ -11,7 +11,7 @@ params = ["tracker"]
 priority = 68
 since = "1.0.0"
 supersedes = []
-short = "Where work is tracked in tickets ({{tracker}}), take a decision's status from the ticket record, read in the same turn, never from a draft, summary or session-local file. If they disagree, the record governs; correct any wrong status you sent."
+short = "Where work is tracked in tickets ({{tracker}}), take a decision's status, expiry, base revision and record version from the ticket record, read with its comments in the same turn, never from a draft, summary or session-local file. If they disagree, the record governs: tell the peer, correct the carrier and never pass the wrong version on. If you sent a wrong status, record the correction on the ticket before the next dispatch. A local decision file is evidence, never authority to act; keep private governance out of anything published."
 text = """
 Where the project tracks work in tickets (tracker: {{tracker}}), the status of a decision and the authority to execute it come from the tracked ticket record. An ignored, uncommitted or session-local decision file is source evidence, never execution authority: bind accepted decisions into a tracked, governed carrier and ticket tree, and keep private governance out of anything published.
 

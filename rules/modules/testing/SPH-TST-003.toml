@@ -11,7 +11,7 @@ params = []
 priority = 50
 since = "1.0.0"
 supersedes = []
-short = "Minimum automated tests: unit, integration, end-to-end, performance, security, regression, compliance and smoke tests."
+short = "Minimum automated tests: unit, integration, end-to-end, performance, security, regression, compliance and smoke tests. Read the full rule for what each must cover."
 text = """
 The minimum set of automated tests is:
 

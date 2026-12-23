@@ -61,6 +61,23 @@ class DenyListKeys(unittest.TestCase):
             self.assertEqual(t.transport.calls, [])
 
 
+class Vanishing:
+    """A directory that opens, yields one entry and is gone before the listing ends."""
+
+    def __init__(self, scan: Any) -> None:
+        self.scan = scan
+
+    def __enter__(self) -> Iterator[Any]:
+        return self.entries()
+
+    def __exit__(self, *exc: object) -> None:
+        self.scan.close()
+
+    def entries(self) -> Iterator[Any]:
+        yield next(self.scan)
+        raise FileNotFoundError(errno.ENOENT, "No such file or directory")
+
+
 class UnreadableEvidence(unittest.TestCase):
     """A directory that cannot be listed is refused; `Path.glob` would have read it as empty."""
 
@@ -98,6 +115,30 @@ class UnreadableEvidence(unittest.TestCase):
                 with mock.patch("os.scandir", failing), self.assertRaisesRegex(KitError, "cannot be listed"):
                     require_resolved_dispatch(self.captures)
             path.unlink()
+
+    def test_a_directory_lost_during_its_listing_is_not_read_as_empty(self) -> None:
+        (self.captures / ".retry-1.pending").touch()
+        original = os.scandir
+        with mock.patch("os.scandir", lambda target=".": Vanishing(original(target))):
+            with self.assertRaisesRegex(KitError, "cannot be listed"):
+                listed(self.captures, "*")
+            with self.assertRaisesRegex(KitError, "cannot be listed"):
+                require_resolved_dispatch(self.captures)
+            self.assertEqual(listed(self.captures / "absent", "*"), [])
+
+    def test_an_archive_of_failed_attempts_that_cannot_be_listed_is_refused(self) -> None:
+        archive = self.captures / "attempts"
+        archive.mkdir()
+        self.assertEqual(read_captures(self.captures, attempts=[]), [])
+        original = os.scandir
+
+        def failing(target: Any = ".") -> Any:
+            if not isinstance(target, int) and Path(target) == archive:
+                raise OSError(errno.EIO, "Input/output error")
+            return original(target)
+
+        with mock.patch("os.scandir", failing), self.assertRaisesRegex(KitError, "attempts.*cannot be listed"):
+            read_captures(self.captures, attempts=[])
 
 
 class LocalAttemptRecord(unittest.TestCase):

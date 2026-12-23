@@ -11,7 +11,7 @@ params = []
 priority = 59
 since = "1.0.0"
 supersedes = []
-short = "Services emit NDJSON logs to stdout or stderr, one JSON object per line, with `ts` (UTC, millisecond precision), `level`, `service` and `msg`; single-line stack traces; level set by an environment variable, default INFO."
+short = "Services emit NDJSON logs to stdout or stderr, one JSON object per line, with `ts` (UTC, millisecond precision), `level`, `service` and `msg`; single-line stack traces. Production code writes nothing else. Read the full rule before implementing."
 text = """
 Project-owned services emit logs as NDJSON (newline-delimited JSON) to stdout or stderr. Each log line is one complete JSON object terminated by a newline. Production code paths produce no multi-line output and no unstructured text logging.
 

@@ -11,7 +11,7 @@ params = []
 priority = 45
 since = "1.0.0"
 supersedes = []
-short = "Trace every binding requirement one-to-one to a named owner when a decision is ratified into a contract. A superseding design must bind every accepted lesson, finding disposition and the threat model; conflicts resolve toward the frozen lesson."
+short = "Trace every binding requirement one-to-one to a named owner when a decision is ratified into a contract. A superseding design must bind every accepted lesson, finding disposition and the threat model on the decomposition and every leaf's definition of done; conflicts resolve toward the frozen lesson."
 text = """
 When a decision record with binding requirements is ratified into an implementing contract, run an explicit one-to-one trace: every requirement maps to a named owner (a contract section, a preflight surface or a child ticket). An untraced requirement silently expires even though the record calls it binding. When a new version of a document supersedes a reviewed one "for new implementation decisions", it explicitly binds every accepted lesson, the accepted finding dispositions and the threat model as requirements on the decomposition and on every leaf definition of done, and conflicts resolve toward the frozen lesson. Consolidating into a smaller normative contract never demotes an accepted correction to historical narrative.
 """

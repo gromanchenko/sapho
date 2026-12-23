@@ -1,6 +1,23 @@
+---
+id: GUIDE-SAPHO-QUICKSTART
+ticket: null
+category: guide
+status: active
+created: '2026-10-04'
+updated: '2026-12-22'
+author: The sapho Authors
+summary: Install and use Sapho to render layered model instructions, check disclosure, and run conformance trials.
+keywords:
+  sapho: 9
+  quickstart: 8
+  instruction-rendering: 7
+  conformance: 6
+  installation: 5
+---
+
 # sapho
 
-Last updated (UTC): 2026-12-22T10:36:20Z
+Last updated (UTC): 2026-12-22T22:01:11Z
 
 sapho keeps the working rules of a project as small, layered rule files, renders them for a given model, harness and context size, and measures how closely a model follows them.
 
@@ -13,7 +30,7 @@ described in the harness guide is upstream-only, not a standalone command.
 
 ## Status
 
-Version `1.0.8`. Local implementation and test evidence does not
+Version `1.0.10`. Local implementation and test evidence does not
 establish remote publication history or hosted-model conformance. `CHANGELOG.md`
 lists the changes; release/export verification remains a separate checkpoint.
 
@@ -111,7 +128,7 @@ collide with the policy sidecar and cannot
 write through a link outside the output directory. Explicit byte caps also apply
 to full archives: an oversized archive is refused, never shortened.
 
-How much of the shipped rule set a band holds (estimated tokens, version 1.0.8). In a text-only profile the security and required rules, with the header that names every other item as dropped, take about 1,485 tokens (1,485 for a system prompt, 1,504 for a boot prompt). That is more than the 1,351 of the `tiny` band, so **the shipped core supports windows of 8,192 tokens and more**: a render for the `tiny` band, or for any window below 8,192 tokens, fails and writes nothing. The error names the minimum window and the size of the security and required rules with the header alone, before the list of dropped items, for example `band tiny is unsupported: the security and required rules need 1485 tokens, the budget is 1351; the minimum window is 8192 tokens (band small)` for a boot prompt (a window below every band reads `a window of 2000 tokens is unsupported: ...`). The band fraction stays 0.33 and the authority rule is never shortened to make room: a packet is never truncated. The minimum is worked out from the sizes, so it depends on the profile: the `small` band (2,703 tokens) holds the core of a text-only profile with about 1,218 tokens to spare, for the local-model adapter and the optional core rules in their short forms, and the header names each item that was shortened or dropped. With every module and capability selected the security and required rules take about 5,199 tokens, so `tiny` and `small` are unsupported for such a profile (its minimum window is the `standard` band's 32,768): a project selects modules per target. A test keeps at least 1,200 tokens of room in the `small` band, so that growing a core security or required rule is a decision made on purpose.
+How much of the shipped rule set a band holds (estimated tokens, version 1.0.10). In a text-only profile the security and required rules, with the header that names every other item as dropped, take about 1,502 tokens (1,502 for a system prompt, 1,521 for a boot prompt). That is more than the 1,351 of the `tiny` band, so **the shipped core supports windows of 8,192 tokens and more**: a render for the `tiny` band, or for any window below 8,192 tokens, fails and writes nothing. The error names the minimum window and the size of the security and required rules with the header alone, before the list of dropped items, for example `band tiny is unsupported: the security and required rules need 1502 tokens, the budget is 1351; the minimum window is 8192 tokens (band small)` for a boot prompt (a window below every band reads `a window of 2000 tokens is unsupported: ...`). The band fraction stays 0.33 and the authority rule is never shortened to make room: a packet is never truncated. The minimum is worked out from the sizes, so it depends on the profile: the `small` band (2,703 tokens) holds the core of a text-only profile with about 1,201 tokens to spare, for the local-model adapter and the optional core rules in their short forms, and the header names each item that was shortened or dropped. With every module and capability selected the security and required rules take about 5,216 tokens, so `tiny` and `small` are unsupported for such a profile (its minimum window is the `standard` band's 32,768): a project selects modules per target. A test keeps at least 1,200 tokens of room in the `small` band, so that growing a core security or required rule is a decision made on purpose.
 
 A module is selected through the rules the profile can use: a module declares every capability its rules may use, and a rule is included when the profile meets that rule's own `requires`. The header states the capability baseline (the capabilities the harness adapter declares, or `none` when the target has no harness adapter, in which case the declared capabilities are taken as given).
 
@@ -237,6 +254,9 @@ python -m sapho conformance run cloud --packet out/boot-prompt.md --provider ant
 ```
 
 The opt-in names the host and every model. The host, the path and the environment variables that can hold a credential are fixed in `conformance/providers/<name>.toml`: the command line can pick among them but cannot add one. The credential comes from the environment alone. Export the variable the provider file names (`ANTHROPIC_API_KEY` for a key, `ANTHROPIC_AUTH_TOKEN` for an access token) in the shell that runs the command. The kit reads no key store and no authentication profile, writes the credential nowhere (a test scans captures, records, reports and console output for it) and stops the run if a response or error repeats it. Certificates and host names are verified, redirects are refused and proxy settings are ignored. The packet is sent as one cached system block.
+
+The reply limit is `--max-tokens` (default 1,024). For a model whose thinking cannot be turned off, the limit covers
+the thinking as well as the reply. Raise it for such a model, or a reply can be cut off before the answer.
 
 The spending ceiling applies **per invocation**. Resuming grants a fresh allowance.
 At equality no more calls start. If a dispatched request has unknown cost, a

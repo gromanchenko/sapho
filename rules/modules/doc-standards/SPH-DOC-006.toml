@@ -11,7 +11,7 @@ params = []
 priority = 57
 since = "1.0.0"
 supersedes = []
-short = "A design under review is not `final` while a HIGH finding is open. Record acceptances as dated entries in the carrier. A figure is evidence only if it names its set, its command and a frozen source."
+short = "A design under review is not `final` while a HIGH finding is open. Record acceptances as dated entries in the carrier. A figure in a decision record is evidence only if it names its set, its command and a frozen source revision with an expected-set or manifest hash."
 text = """
 A design document under review does not carry `status: final` while any HIGH finding against it is unresolved. When a correction is accepted (a status change, an adopted mitigation), the accepting party records the acceptance as a dated entry in the review carrier; it is never applied silently between rounds.
 

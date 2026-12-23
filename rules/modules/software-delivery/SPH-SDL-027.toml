@@ -11,7 +11,7 @@ params = ["context_file"]
 priority = 64
 since = "1.0.0"
 supersedes = []
-short = "Read the project's context file before any other action (context file: {{context_file}}). Update it when state, key paths or decisions change, and keep it short."
+short = "Read the project's context file before any other action (context file: {{context_file}}). Update it when infrastructure state, key paths or decisions change, and keep it short."
 text = """
 Before any other action, read the project's context file if it has one (context file: {{context_file}}). Update it whenever infrastructure state, key paths or decisions change: overwrite it, and keep it short.
 """

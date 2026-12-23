@@ -1,6 +1,23 @@
+---
+id: GUIDE-SAPHO-CONTRIBUTING
+ticket: null
+category: guide
+status: active
+created: '2026-10-04'
+updated: '2026-12-22'
+author: The sapho Authors
+summary: How to report issues, propose changes, and validate a Sapho contribution.
+keywords:
+  sapho: 9
+  contributing: 8
+  issues: 7
+  development: 6
+  testing: 5
+---
+
 # Contributing
 
-Last updated (UTC): 2026-12-21T14:00:26Z
+Last updated (UTC): 2026-12-22T18:59:48Z
 
 Issues and proposals are welcome here. Describe the problem, the model or harness involved and, where you can, a short example.
 

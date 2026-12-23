@@ -11,7 +11,7 @@ params = []
 priority = 44
 since = "1.0.0"
 supersedes = []
-short = "Validate cross-record invariants inside the commit transaction. Resolve idempotency (key plus command hash) before mutable checks. Use one snapshot for each integrity verdict. Bind job identity to immutable source digests."
+short = "Validate cross-record invariants inside the commit transaction or under a global revision check. Resolve idempotency (key plus command hash) before mutable checks. Use one snapshot for each integrity verdict. Bind job identity to immutable source digests. Read the full rule before building any of these."
 text = """
 - Validate any invariant that spans records against the same serialized database state that commits the mutation. A per-record version check cannot protect an aggregate graph, quota, uniqueness or conservation invariant. Put planning, aggregate validation and append in one write transaction, or bind the plan to a global revision compare-and-swap that the transaction checks, and test the union of concurrent writes, not only each write in isolation.
 - Resolve an idempotency key together with the canonical command hash before any precondition on mutable state. Return the original typed success for an exact replay, and reject the same key with a different command. Own command identity at the public operation boundary, and test replay for every mutating operation after the canonical state has advanced.

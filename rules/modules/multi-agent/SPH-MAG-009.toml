@@ -11,7 +11,7 @@ params = []
 priority = 52
 since = "1.0.0"
 supersedes = []
-short = "Report assignment, activity, priority and reservation separately, with the observation time, and mark unknown facts unknown. Assignment is not activity; priority is not a reservation. A handoff completes only after release, acknowledgement and reconciliation."
+short = "Report separately the ticket or lane, the accepted owner and exact session, the activity with its observation time, the reserved resource and actual operation, its release condition, the priority and the next action; mark unknown facts unknown. Assignment is not activity; priority is not a reservation. A handoff completes only after release, acknowledgement and reconciliation. Never force-abort an indivisible mutation. Read the full rule before you release a reservation or keep recovery ownership."
 text = """
 Report these independently: the ticket or lane, the accepted owner and the exact session, the execution state with the time it was observed, the reserved resource and the actual operation, the release condition, the scheduling priority and the next action. Mark unknown facts as unknown.
 
